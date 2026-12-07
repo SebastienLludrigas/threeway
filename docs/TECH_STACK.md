@@ -1,7 +1,7 @@
 This project will use the following high level technical stack:
 
 1. `backend/`: Python 3.12 with uv and FastAPI, keeping the data in a local SQLite database. Every API operation has an `operation_id`, a one-line docstring and no optional inputs. Paying an invoice is a separate operation that takes the amount.
-2. `agent/`: LangChain's `create_agent` on OpenRouter, with one entry point that takes an invoice id and a thread id. It reaches invoices and its instructions only through the backend's API. It uses the model in the environment variable `MODEL_NAME`, with a default chosen at the Design stage.
+2. `agent/`: LangChain's `create_agent` on OpenRouter, with one entry point that takes an invoice id and a thread id. It reaches invoices and its instructions only through the backend's API. It uses the model in the environment variable `MODEL_NAME`, with a default chosen at the last build step.
 3. `dashboard/`: TypeScript with React and Vite.
 4. `data/`: the business data the backend starts from, including the invoices as Factur-X PDFs. `data/evals/` holds the answer key, which the agent never sees.
 

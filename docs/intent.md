@@ -51,7 +51,7 @@ Two cases sit on the line between decisions:
 - Any approved payment to bank details that differ from those on the supplier's record also waits for sign-off, whatever the amount.
 - To sign off, a person picks their name from the fictional company's accounts payable clerks and clicks the button. Nothing checks who they are, since the MVP has no sign-in. The backend records who signed and when, then records the payment. A sign-off can't be refused in the MVP.
 - Decisions follow French invoicing and payment-terms law (mandatory invoice details, payment deadlines, the €40 fixed recovery fee for late payment) and the company's purchasing policy. The legal rules are checked against Légifrance before they're written into the rules.
-- Amounts are in euros, computed exactly, never rounded along the way.
+- Amounts are in euros and computed exactly. The amount to pay is rounded once, at the end, to the cent. VAT is the one exception: it's rounded to the cent for each VAT rate.
 - No real payments: paying an invoice only records the payment.
 
 ### The data
@@ -116,7 +116,7 @@ Also not in the MVP: real invoices; connections to accounting tools, e-invoicing
 
 ## Open questions
 
-- Which model the agent uses by default: compared on the three sets for accuracy, cost and speed, and chosen at the Design stage.
+- Which model the agent uses by default: compared on the three sets for accuracy, cost and speed, and chosen at the last build step.
 - The fictional company's name and sector, and what its purchasing policy says: decided when the data script is written.
 - A French version of the dashboard, for pilots with French companies later.
 - ThreeWay may become a product: a control layer just before payment, plugged into existing tools, sold by volume of invoices. None of this is in the MVP, but nothing should close the door.
