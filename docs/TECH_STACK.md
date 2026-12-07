@@ -20,7 +20,7 @@ Commands are npm scripts in a `package.json` at the repo root, with `dashboard/`
 - `npm run dev` starts the backend and the dashboard together
 - `npm test` runs all the tests and fails if any test fails
 
-The agent runs from the command line: `uv run -m agent` works every waiting invoice in queue order, and `uv run -m agent <invoice id>` works one invoice. `docs/STATUS.md` lists these commands with the others, including generating the data and scoring the agent.
+The agent runs from the command line: `uv run -m agent` works every waiting invoice in queue order, and `uv run -m agent <invoice id>` works one invoice. `docs/STATUS.md` lists these commands with the others, including generating the data, scoring the agent and resetting the database to the seed data.
 
 The OpenRouter key is `OPENROUTER_API_KEY` in `.env`.
 
