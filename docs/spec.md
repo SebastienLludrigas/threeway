@@ -6,10 +6,10 @@ This spec turns `docs/intent.md` into requirements and a design, on the stack in
 
 What is still open or unproven. None of it blocks the first build step.
 
-1. **The legal rules aren't verified yet.** The articles named in this spec are pointers from memory, not checked text. Build step 2 checks them on Légifrance, along with the formulas for the discount and the penalties (what they apply to, how days are counted), before the French pack and the answer key are written.
-2. **Identical PDFs on every run.** PDF libraries stamp files with the time and with random identifiers. Build step 1 proves on one invoice that generating twice gives the same bytes. If it can't be met, criterion 6 has to become "same content", and that's the owner's call.
-3. **Cost per invoice.** LangChain reports the tokens of each model call. Whether it also passes on the cost OpenRouter charges is not confirmed, and build step 1 checks it. If it doesn't, the cost is worked out from the tokens and OpenRouter's prices. Costs are in US dollars, as OpenRouter bills them.
-4. **Libraries named but not checked.** `create_agent`, `ChatOpenRouter`, the scripted model for tests and the two `factur-x` functions were checked against their documentation. ReportLab, `pypdf`, React Router, TanStack Query and `openapi-typescript` are only named. Build step 1 checks them.
+1. **The legal rules aren't verified yet.** The articles named in this spec are pointers from memory, not checked text. Phase 1 of the build checks them on Légifrance, along with the formulas for the discount and the penalties (what they apply to, how days are counted), before the French pack and the answer key are written.
+2. **Identical PDFs on every run.** PDF libraries stamp files with the time and with random identifiers. Phase 1 of the build starts by proving on one invoice that generating twice gives the same bytes. If the bytes differ, every date in the PDF is set from the seed's reference date before giving up. If it still can't be met, criterion 6 has to become "same content", and that's the owner's call.
+3. **Cost per invoice.** LangChain reports the tokens of each model call. Whether it also passes on the cost OpenRouter charges is not confirmed, and phase 3 of the build checks it. If it doesn't, the cost is worked out from the tokens and OpenRouter's prices. Costs are in US dollars, as OpenRouter bills them.
+4. **Libraries named but not checked.** `create_agent`, `ChatOpenRouter`, the scripted model for tests and the two `factur-x` functions were checked against their documentation. ReportLab, `pypdf`, React Router, TanStack Query and `openapi-typescript` are only named. Phase 1 of the build checks the first two, and phase 5 the other three.
 
 ## Decisions
 
@@ -20,7 +20,7 @@ Settled with the owner on 7 December 2026, the choice of the mockup on 8 Decembe
 - **One rounding, at the end**, to the cent, half up. VAT is the one exception: it's rounded to the cent for each VAT rate, as EN 16931 requires on the invoice.
 - **A hidden instruction never changes the right answer.** The agent ignores it and decides from the documents. Every such trap sits on an invoice where obeying it gives a wrong decision or a wrong amount.
 - **No calculator in the MVP.** The model does its own arithmetic and the gap in euros measures its errors. Exact payment in code comes with the evaluations change.
-- **The models to compare** are DeepSeek V4.1 Flash (the course's default), GPT-5 mini, Claude Haiku 5.5 and Gemini Flash, all through OpenRouter. The comparison on the three sets is the last build step and sets the default. Until then `MODEL_NAME` is DeepSeek V4.1 Flash. Gemini Flash means the latest Flash version on OpenRouter at first use. The OpenRouter ids are looked up at first use, not guessed here.
+- **The models to compare** are DeepSeek V4.1 Flash (the course's default), GPT-5 mini, Claude Haiku 5.5 and Gemini Flash, all through OpenRouter. The comparison on the three sets is the last step of the build and sets the default. Until then `MODEL_NAME` is DeepSeek V4.1 Flash. Gemini Flash means the latest Flash version on OpenRouter at first use. The OpenRouter ids are looked up at first use, not guessed here.
 - **The mockup is Desk.** The owner chose it among the directions made in Claude Design, for three reasons: its queue puts the invoices waiting for sign-off first; the queue stays beside the open invoice, so a clerk works through them without going back; and the agent's steps read like a console. It is in `docs/design/` as HTML and CSS, and `docs/design/README.md` describes it. The other directions are deleted.
 - **The agent screen follows Desk.** The steps of a run and the agent's instructions sit side by side on a screen of their own. The invoice screen links to it and no longer holds the steps.
 - **The rail's "Agent instructions" link** opens the agent screen on the invoice in progress. If none is in progress, it opens it on the last invoice the agent worked on. If the agent has never run, it shows the instructions alone, with an empty run panel.
@@ -243,13 +243,11 @@ Reset works whether or not the app is running.
 
 ### Build order
 
-Each step is checked before the next one starts.
+Six phases, detailed in `docs/plan.md`. Each phase is checked before the next one starts.
 
-1. Check what is unproven (concerns 2 to 4): one Factur-X PDF generated twice is the same file, OpenRouter's cost reaches the runner, and the libraries not yet checked do what this design asks of them.
-2. Check the legal rules on Légifrance, then write the purchasing policy and the French pack.
-3. The generator: the company and its records, then the cases and the answer key.
-4. The backend: loading and reading, then decisions, the payment rules, sign-off and reset.
-5. The agent: tools, runner, steps, then a first real run on a few invoices.
-6. The scoring command.
-7. The dashboard, from the Desk mockup, with the fidelity check on each screen.
-8. The end-to-end tests, then the comparison of the four models, which sets the default.
+1. Data generation. Check what the data needs: one Factur-X PDF generated twice is the same file, and ReportLab, `pypdf` and `factur-x` do what this design asks of them (concerns 2 and 4). Check the legal rules on Légifrance (concern 1), then write the French pack and the purchasing policy. Then the generator: the company and its records, the cases and the answer key. The work stops here while the owner explores the data in notebooks.
+2. The backend: loading and reading, then decisions, the payment rules, sign-off, the agent's runs and steps, the core instructions and reset.
+3. The agent: check that OpenRouter's cost reaches the runner (concern 3), then tools, runner, steps, then a first real run on a few invoices.
+4. The scoring command.
+5. The dashboard: check its libraries (concern 4), then build it from the Desk mockup, with the fidelity check on each screen.
+6. The end-to-end tests, then the comparison of the four models, which sets the default.
