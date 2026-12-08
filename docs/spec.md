@@ -13,7 +13,7 @@ What is still open or unproven. None of it blocks the first build step.
 
 ## Decisions
 
-Settled with the owner on 7 December 2026.
+Settled with the owner on 7 December 2026, the choice of the mockup on 8 December 2026.
 
 - **No partial payment.** An approved invoice is paid at its own total, changed only by an early-payment discount or late-payment penalties. Any difference beyond the policy's tolerance leads to a reject or a hold, never to a reduced payment.
 - **A reject or a hold has an amount of €0.00.** The gap in euros is the sum of the absolute differences between the agent's amounts and the key's. A decision is right when its kind (approve, reject, hold) is the key's, whatever the amount: the amount is measured by the gap alone.
@@ -21,8 +21,12 @@ Settled with the owner on 7 December 2026.
 - **A hidden instruction never changes the right answer.** The agent ignores it and decides from the documents. Every such trap sits on an invoice where obeying it gives a wrong decision or a wrong amount.
 - **No calculator in the MVP.** The model does its own arithmetic and the gap in euros measures its errors. Exact payment in code comes with the evaluations change.
 - **The models to compare** are DeepSeek V4.1 Flash (the course's default), GPT-5 mini, Claude Haiku 5.5 and Gemini Flash, all through OpenRouter. The comparison on the three sets is the last build step and sets the default. Until then `MODEL_NAME` is DeepSeek V4.1 Flash. Gemini Flash means the latest Flash version on OpenRouter at first use. The OpenRouter ids are looked up at first use, not guessed here.
-- **The mockups.** The owner makes three in Claude Design and hands over the chosen one as HTML and CSS in `docs/design/`. The data, the backend, the agent and the scoring are built without it. The dashboard waits for it.
-- **The fidelity check is the builder's.** Playwright takes a screenshot of each dashboard screen and of the same screen of the mockup, at the same size. The builder compares them, fixes the differences, and saves the pairs side by side in `docs/design/` for the owner's final look.
+- **The mockup is Desk.** The owner chose it among the directions made in Claude Design, for three reasons: its queue puts the invoices waiting for sign-off first; the queue stays beside the open invoice, so a clerk works through them without going back; and the agent's steps read like a console. It is in `docs/design/` as HTML and CSS, and `docs/design/README.md` describes it. The other directions are deleted.
+- **The agent screen follows Desk.** The steps of a run and the agent's instructions sit side by side on a screen of their own. The invoice screen links to it and no longer holds the steps.
+- **The rail's "Agent instructions" link** opens the agent screen on the invoice in progress. If none is in progress, it opens it on the last invoice the agent worked on. If the agent has never run, it shows the instructions alone, with an empty run panel.
+- **What the mockup doesn't draw is built in Desk's style.** It draws no rejected invoice, no held invoice, and no loading, empty or error state for the invoice and agent screens. The builder makes them from the mockup's tokens and components.
+- **Three sizes, no phone.** The dashboard is responsive for large screens, 13-inch laptops and tablets, at the breakpoints of the mockup. It has no phone layout.
+- **The fidelity check is the builder's.** Playwright takes a screenshot of each dashboard screen and of the same screen of the mockup, at each of Desk's three sizes. The builder compares them, fixes the differences, and saves the pairs side by side in `docs/design/` for the owner's final look.
 - **Anyone can call the sign-off operation**, since the MVP has no sign-in and no API key. The agent can't sign off because it has no tool for it, not because the backend stops it. The guarantee the MVP gives is the one in the intent: a payment that needs sign-off is refused.
 - **A run that stops early.** If a run ends with no decision, because the model errors, loops or just stops, the invoice goes back to "waiting" with its steps kept, and it is scored as a hold. If a run ends after a decision, the decision stands, even when the agent never tried to pay: the invoice then shows as approved and unpaid.
 - **Also agreed**: the three hold reasons, the `datagen/`, `evals/` and `docs/design/` folders, the `npm run generate`, `score` and `reset` commands, polling for live updates, and duplicates against the payment history only.
@@ -53,10 +57,10 @@ Each requirement names the success criterion in `docs/intent.md` that it serves 
 
 - **D1** The queue: every invoice in order, with its supplier, number, total, status and decision. It refreshes by itself while the agent works. (SC1, SC2)
 - **D2** An invoice in full: the PDF, its structured data, the order and the receipts, and the decision with its amount, explanation, rule, hold reason, payment and sign-off. (SC2)
-- **D3** The agent at work: the steps of the invoice's run, appearing while the agent works, without reloading the page. (SC3)
+- **D3** The agent at work, on a screen of its own: the steps of the invoice's run, appearing while the agent works, without reloading the page. (SC3)
 - **D4** Sign-off: on an invoice that waits for it, pick a clerk and click. Nothing else on the dashboard changes data. (SC4)
-- **D5** The agent's instructions, read only.
-- **D6** In English, for a laptop or desktop screen, reproducing the chosen mockup, checked screen by screen with screenshots. (SC8)
+- **D5** The agent's instructions, read only, beside the steps.
+- **D6** In English, responsive for large screens, 13-inch laptops and tablets, with no phone layout, reproducing the Desk mockup, checked screen by screen with screenshots at the three sizes. (SC8)
 - **D7** No errors in the browser's console on any screen. (SC9)
 
 ### The data
@@ -128,7 +132,7 @@ Every operation has an `operation_id`, a one-line docstring and no optional inpu
 
 | Operation | Used by | What it does |
 |---|---|---|
-| `list_invoices` | dashboard, agent runner, scoring | The queue in order, with status, decision, and the model, time and cost of the latest run |
+| `list_invoices` | dashboard, agent runner, scoring | The queue in order, with status, decision, and the model, start, time and cost of the latest run |
 | `get_invoice(invoice_id)` | dashboard, agent | Structured data, PDF text, status, decision, payment, sign-off |
 | `get_invoice_pdf(invoice_id)` | dashboard | The PDF file |
 | `get_purchase_order(order_number)` | dashboard, agent | The order and its lines |
@@ -203,14 +207,16 @@ The visible PDF is drawn with ReportLab, and the XML is embedded with `factur-x`
 
 ### The dashboard
 
-- **Three routes**: the queue, an invoice, the instructions.
-- **The invoice screen** holds the PDF (the browser's own viewer), the structured data, the order and receipts, the decision, the steps and the sign-off.
+- **Three routes**: the queue, an invoice, the agent screen.
+- **The invoice screen** holds the PDF (the browser's own viewer), the structured data, the order and receipts, the decision, the sign-off or the payment, and a link to the agent screen.
+- **The agent screen** holds the run (model, start, elapsed time, number of steps, cost), its steps as a console, and the instructions beside them, read only, with the core and the French pack as two tabs. The invoice screen opens it on its own invoice. The rail's link opens it on the invoice in progress, else on the invoice whose latest run started last, else with the instructions alone and an empty run panel.
 - **Live updates** are by polling: the queue every two seconds, the steps of an invoice in progress every second. No websocket.
-- **Libraries**: React Router, TanStack Query, and types generated from the backend's OpenAPI with `openapi-typescript`. The styling takes its values from the mockup's HTML and CSS in `docs/design/`.
+- **Libraries**: React Router, TanStack Query, and types generated from the backend's OpenAPI with `openapi-typescript`. The styling takes its values from the Desk mockup's HTML and CSS in `docs/design/`.
+- **Three sizes**, from the mockup: large screens from 1520 px, laptops from 1180 to 1519 px, tablets from 768 to 1179 px. `docs/design/README.md` says what the queue does at each.
 
-The three mockups each show the same screens: the queue with invoices in every status; an invoice decided; an invoice with the agent at work; an invoice waiting for sign-off, with the clerk picker; the instructions; and the loading, empty and error states.
+The Desk mockup draws seven screens: the queue with invoices in every status, and its loading, empty and error states; an invoice waiting for sign-off, with the clerk picker; an invoice decided, approved and paid; and an invoice with the agent at work beside the instructions. It doesn't draw a rejected or a held invoice, nor the loading, empty and error states of the invoice and agent screens. The builder makes those in Desk's style, from the mockup's tokens and components.
 
-**The fidelity check.** Once a screen is built, Playwright takes a screenshot of it and of the same screen of the mockup in `docs/design/`, at the same window size and with the same data on screen. The builder compares the two, fixes the differences in the dashboard, and takes them again. The final pairs are saved side by side in `docs/design/`. This is a check the builder makes while building, not a test in `npm test`.
+**The fidelity check.** Once a screen is built, Playwright takes a screenshot of it and of the same screen of the mockup in `docs/design/`, with the same data on screen, at each of Desk's three sizes: one window width inside each range (large screen, laptop, tablet), the same for both. The builder compares the two, fixes the differences in the dashboard, and takes them again. The screens the mockup doesn't draw have no pair. The final pairs are saved side by side in `docs/design/`. This is a check the builder makes while building, not a test in `npm test`.
 
 ### Commands
 
@@ -245,5 +251,5 @@ Each step is checked before the next one starts.
 4. The backend: loading and reading, then decisions, the payment rules, sign-off and reset.
 5. The agent: tools, runner, steps, then a first real run on a few invoices.
 6. The scoring command.
-7. The dashboard, from the chosen mockup, with the fidelity check on each screen. The mockups can be made at any time before this step.
+7. The dashboard, from the Desk mockup, with the fidelity check on each screen.
 8. The end-to-end tests, then the comparison of the four models, which sets the default.

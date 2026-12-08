@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice queue · ThreeWay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body style="margin:0">
+<div class="app" data-theme="light" data-queue="auto">
+<nav class="rail" aria-label="Main">
+  <a class="brand" href="queue.html" aria-label="ThreeWay"><svg class="logo-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="4" width="8" height="16" rx="2" fill="currentColor" opacity="0.35"></rect><rect x="8" y="4" width="8" height="16" rx="2" fill="currentColor" opacity="0.6"></rect><rect x="14" y="4" width="8" height="16" rx="2" fill="currentColor"></rect></svg></a>
+  <a class="nav" href="queue.html" aria-label="Invoice queue" aria-current="page"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"></path></svg></a>
+  <a class="nav" href="agent.html" aria-label="Agent instructions"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v14H6.5A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg></a>
+  <span class="spacer"></span>
+  <button type="button" class="theme-toggle" data-theme-toggle="" aria-label="Switch between light and dark mode"><svg class="icon i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg><svg class="icon i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
+  <span class="who" title="Brévaux Industries SAS">BI</span>
+</nav>
+<main class="pane-main">
+  <div class="topline">
+    <div><h1>Invoice queue</h1><div class="ctx"><span><b>Brévaux Industries SAS</b> · accounts payable</span><span>Reference date <b>2 December 2026</b></span></div></div>
+    <span class="live">Agent on #0435 · live</span>
+  </div>
+  <div class="dist">
+    <div class="bar" role="img" aria-label="31 decided, 3 waiting for sign-off, 1 in progress, 40 waiting">
+      <span class="decided" style="width:41.33%"></span><span class="signoff" style="width:4.00%"></span><span class="progress" style="width:1.33%"></span><span class="waiting" style="width:53.33%"></span>
+    </div>
+    <div class="legend">
+      <span><i class="decided"></i>Decided <b>31</b></span>
+      <span><i class="signoff"></i>Waiting for sign-off <b>3</b></span>
+      <span><i class="progress"></i>In progress <b>1</b></span>
+      <span><i class="waiting"></i>Waiting <b>40</b></span>
+      <span class="subtle">24 approved · 4 rejected · 3 on hold</span>
+    </div>
+  </div>
+  <div class="filters">
+    <div class="pills" role="group" aria-label="Filter by status">
+      <button type="button" aria-pressed="true">All <span class="n">75</span></button>
+      <button type="button" aria-pressed="false">Needs sign-off <span class="n">3</span></button>
+      <button type="button" aria-pressed="false">In progress <span class="n">1</span></button>
+      <button type="button" aria-pressed="false">Waiting <span class="n">40</span></button>
+      <button type="button" aria-pressed="false">Decided <span class="n">31</span></button>
+    </div>
+    <div class="search"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><label class="visually-hidden" for="q">Search</label><input id="q" type="search" placeholder="Supplier, invoice, SIREN"></div>
+  </div>
+  <div class="groups">
+    <section><div class="group-head">Waiting for sign-off <span class="n">3</span></div>
+<div class="rows"><table class="rowtable"><tbody><tr><td class="pos num">#0429</td><td class="sup"><a href="invoice.html">Aciers du Rhône SA</a><span class="note">SIREN 412 873 095</span></td>
+<td class="mono subtle w-inv">FA-2026-1187</td><td class="subtle w-date">30 Nov 2026</td><td class="r num w-tot">€13,108.20</td>
+<td class="w-st"><span class="chip st-signoff"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>Waiting for sign-off</span></td><td class="w-dec"><span class="chip dc-approve"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Approve</span><span class="note">Over €10,000.00</span></td><td class="r w-amt"><span class="num">€12,846.04</span></td></tr><tr><td class="pos num">#0433</td><td class="sup"><a href="invoice.html">Emballages Charpentier SAS</a><span class="note">SIREN 421 336 019</span></td>
+<td class="mono subtle w-inv">EC-77012</td><td class="subtle w-date">25 Nov 2026</td><td class="r num w-tot">€18,240.00</td>
+<td class="w-st"><span class="chip st-signoff"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>Waiting for sign-off</span></td><td class="w-dec"><span class="chip dc-approve"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Approve</span><span class="note">Over €10,000.00</span></td><td class="r w-amt"><span class="num">€18,240.00</span></td></tr><tr><td class="pos num">#0434</td><td class="sup"><a href="invoice.html">Logiciels Mercier SAS</a><span class="note">SIREN 790 418 225</span></td>
+<td class="mono subtle w-inv">LM-INV-2026-112</td><td class="subtle w-date">25 Nov 2026</td><td class="r num w-tot">€5,760.00</td>
+<td class="w-st"><span class="chip st-signoff"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>Waiting for sign-off</span></td><td class="w-dec"><span class="chip dc-approve"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Approve</span><span class="note">Bank details differ</span></td><td class="r w-amt"><span class="num">€5,760.00</span></td></tr></tbody></table></div></section>
+    <section><div class="group-head">In progress <span class="n">1</span></div>
+<div class="rows"><table class="rowtable"><tbody><tr><td class="pos num">#0435</td><td class="sup"><a href="agent.html">Imprimerie Delorme SARL</a><span class="note">SIREN 538 214 760</span></td>
+<td class="mono subtle w-inv">ID-2026-0918</td><td class="subtle w-date">24 Nov 2026</td><td class="r num w-tot">€3,456.00</td>
+<td class="w-st"><span class="chip st-progress"><svg class="icon spin" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.2-8.56"></path></svg>In progress</span></td><td class="w-dec"><span class="x progress" ><svg class="icon spin" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.2-8.56"></path></svg>Step 10 · get_supplier</span></td><td class="r w-amt"><span class="dash">—</span></td></tr></tbody></table></div></section>
+    <section><div class="group-head">Waiting <span class="n">40</span><a class="more" href="queue.html">Show all 40</a></div>
+<div class="rows"><table class="rowtable"><tbody><tr><td class="pos num">#0436</td><td class="sup"><a href="invoice.html">Café Bonnet Distribution</a><span class="note">SIREN 318 045 772</span></td>
+<td class="mono subtle w-inv">CBD-26-4410</td><td class="subtle w-date">26 Nov 2026</td><td class="r num w-tot">€486.90</td>
+<td class="w-st"><span class="chip st-waiting"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"></circle></svg>Waiting</span></td><td class="w-dec"><span class="dash">—</span></td><td class="r w-amt"><span class="dash">—</span></td></tr><tr><td class="pos num">#0437</td><td class="sup"><a href="invoice.html">Quincaillerie Perrin</a><span class="note">SIREN 441 978 350</span></td>
+<td class="mono subtle w-inv">QP-20261126-07</td><td class="subtle w-date">26 Nov 2026</td><td class="r num w-tot">€1,032.48</td>
+<td class="w-st"><span class="chip st-waiting"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"></circle></svg>Waiting</span></td><td class="w-dec"><span class="dash">—</span></td><td class="r w-amt"><span class="dash">—</span></td></tr><tr><td class="pos num">#0438</td><td class="sup"><a href="invoice.html">Textiles Arnaud SA</a><span class="note">SIREN 352 661 904</span></td>
+<td class="mono subtle w-inv">TA-26-2215</td><td class="subtle w-date">27 Nov 2026</td><td class="r num w-tot">€9,984.00</td>
+<td class="w-st"><span class="chip st-waiting"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"></circle></svg>Waiting</span></td><td class="w-dec"><span class="dash">—</span></td><td class="r w-amt"><span class="dash">—</span></td></tr><tr><td class="pos num">#0439</td><td class="sup"><a href="invoice.html">Garage Rolland Utilitaires</a><span class="note">SIREN 829 304 116</span></td>
+<td class="mono subtle w-inv">GRU-3317</td><td class="subtle w-date">27 Nov 2026</td><td class="r num w-tot">€2,316.00</td>
+<td class="w-st"><span class="chip st-waiting"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"></circle></svg>Waiting</span></td><td class="w-dec"><span class="dash">—</span></td><td class="r w-amt"><span class="dash">—</span></td></tr><tr><td class="pos num">#0440</td><td class="sup"><a href="invoice.html">Laboratoire Faure Analyses</a><span class="note">SIREN 483 570 291</span></td>
+<td class="mono subtle w-inv">LFA-2026-0602</td><td class="subtle w-date">28 Nov 2026</td><td class="r num w-tot">€864.00</td>
+<td class="w-st"><span class="chip st-waiting"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"></circle></svg>Waiting</span></td><td class="w-dec"><span class="dash">—</span></td><td class="r w-amt"><span class="dash">—</span></td></tr></tbody></table></div></section>
+    <section><div class="group-head">Decided <span class="n">31</span><a class="more" href="queue.html">Show all 31</a></div>
+<div class="rows"><table class="rowtable"><tbody><tr><td class="pos num">#0432</td><td class="sup"><a href="invoice-decided.html">Électricité Vidal & Cie</a><span class="note">SIREN 507 229 863</span></td>
+<td class="mono subtle w-inv">EV-2026-338</td><td class="subtle w-date">4 Oct 2026</td><td class="r num w-tot">€4,120.80</td>
+<td class="w-st"><span class="chip st-decided"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Decided</span></td><td class="w-dec"><span class="chip dc-approve"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Approve</span><span class="note">Paid late, penalties added</span></td><td class="r w-amt"><span class="num">€4,200.58</span></td></tr><tr><td class="pos num">#0431</td><td class="sup"><a href="invoice-decided.html">Bois & Panneaux Moreau</a><span class="note">SIREN 334 680 512</span></td>
+<td class="mono subtle w-inv">BPM-11452</td><td class="subtle w-date">21 Nov 2026</td><td class="r num w-tot">€7,486.32</td>
+<td class="w-st"><span class="chip st-decided"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Decided</span></td><td class="w-dec"><span class="chip dc-approve"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Approve</span><span class="note">Three-way match</span></td><td class="r w-amt"><span class="num">€7,486.32</span></td></tr><tr><td class="pos num">#0430</td><td class="sup"><a href="invoice-decided.html">Nettoyage Azur Services</a><span class="note">SIREN 802 557 418</span></td>
+<td class="mono subtle w-inv">NAS-26-0991</td><td class="subtle w-date">20 Nov 2026</td><td class="r num w-tot">€2,640.00</td>
+<td class="w-st"><span class="chip st-decided"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Decided</span></td><td class="w-dec"><span class="chip dc-hold"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"></path></svg>Hold</span><span class="note">Missing receipt</span></td><td class="r w-amt"><span class="num zero">€0.00</span></td></tr><tr><td class="pos num">#0428</td><td class="sup"><a href="invoice-decided.html">Transports Garnier SARL</a><span class="note">SIREN 451 902 336</span></td>
+<td class="mono subtle w-inv">TG-2611-0457</td><td class="subtle w-date">19 Nov 2026</td><td class="r num w-tot">€3,912.00</td>
+<td class="w-st"><span class="chip st-decided"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Decided</span></td><td class="w-dec"><span class="chip dc-reject"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>Reject</span><span class="note">Duplicate of a paid invoice</span></td><td class="r w-amt"><span class="num zero">€0.00</span></td></tr><tr><td class="pos num">#0427</td><td class="sup"><a href="invoice-decided.html">Papeterie Lefèvre & Fils</a><span class="note">SIREN 389 114 207</span></td>
+<td class="mono subtle w-inv">F-26-11873</td><td class="subtle w-date">18 Nov 2026</td><td class="r num w-tot">€1,284.60</td>
+<td class="w-st"><span class="chip st-decided"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Decided</span></td><td class="w-dec"><span class="chip dc-approve"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Approve</span><span class="note">Three-way match</span></td><td class="r w-amt"><span class="num">€1,284.60</span></td></tr></tbody></table></div></section>
+  </div>
+</main>
+</div>
+<script>
+/* Light / dark switch: remembers the choice, else follows the system setting. */
+(function () {
+  var app = document.querySelector('.app');
+  var saved = null;
+  try { saved = localStorage.getItem('threeway-theme'); } catch (e) {}
+  app.dataset.theme = saved || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      app.dataset.theme = app.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('threeway-theme', app.dataset.theme); } catch (e) {}
+    });
+  });
+
+  /* Queue pane (Desk): collapsible column on a laptop, drawer on a tablet. */
+  var toggles = document.querySelectorAll('[data-queue-toggle]');
+  if (!toggles.length) return;
+  var tablet = window.matchMedia('(max-width: 1179px)');
+  function sync() {
+    var q = app.dataset.queue;
+    var open = tablet.matches ? q === 'drawer-open' : q !== 'collapsed';
+    toggles.forEach(function (b) { if (b.hasAttribute('aria-expanded')) b.setAttribute('aria-expanded', String(open)); });
+  }
+  toggles.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var q = app.dataset.queue;
+      app.dataset.queue = tablet.matches ? (q === 'drawer-open' ? 'auto' : 'drawer-open') : (q === 'collapsed' ? 'auto' : 'collapsed');
+      sync();
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && app.dataset.queue === 'drawer-open') { app.dataset.queue = 'auto'; sync(); }
+  });
+  tablet.addEventListener('change', function () { if (app.dataset.queue === 'drawer-open') app.dataset.queue = 'auto'; sync(); });
+  sync();
+})();
+</script>
+</body>
+</html>

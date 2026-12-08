@@ -74,7 +74,7 @@ Another documented command puts the database back to the seed data, so the agent
 
 ### Look and feel
 
-Design and UX are a priority from the MVP. The dashboard is in English, for a laptop or desktop screen. Its look is designed in Claude Design at the Design stage: three mockups of the same screens, of which I choose one. The dashboard must reproduce the chosen mockup faithfully.
+Design and UX are a priority from the MVP. The dashboard is in English, responsive for large screens, laptops and tablets, with no phone layout. Its look is designed in Claude Design at the Design stage, and I choose one mockup. The dashboard must reproduce the chosen mockup faithfully.
 
 ## Affected users and systems
 

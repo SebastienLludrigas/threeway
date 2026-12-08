@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice queue · loading · ThreeWay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body style="margin:0">
+<div class="app" data-theme="light" data-queue="auto">
+<nav class="rail" aria-label="Main">
+  <a class="brand" href="queue.html" aria-label="ThreeWay"><svg class="logo-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="4" width="8" height="16" rx="2" fill="currentColor" opacity="0.35"></rect><rect x="8" y="4" width="8" height="16" rx="2" fill="currentColor" opacity="0.6"></rect><rect x="14" y="4" width="8" height="16" rx="2" fill="currentColor"></rect></svg></a>
+  <a class="nav" href="queue.html" aria-label="Invoice queue" aria-current="page"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"></path></svg></a>
+  <a class="nav" href="agent.html" aria-label="Agent instructions"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v14H6.5A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg></a>
+  <span class="spacer"></span>
+  <button type="button" class="theme-toggle" data-theme-toggle="" aria-label="Switch between light and dark mode"><svg class="icon i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg><svg class="icon i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
+  <span class="who" title="Brévaux Industries SAS">BI</span>
+</nav>
+<main class="pane-main" aria-busy="true">
+  <div class="topline">
+    <div><h1>Invoice queue</h1><div class="ctx"><span><b>Brévaux Industries SAS</b> · accounts payable</span><span>Reference date <b>2 December 2026</b></span></div></div>
+    <span class="live live-off">Connecting…</span>
+  </div>
+  <div class="dist" aria-hidden="true"><div class="bar"><span class="sk-bar"></span></div>
+    <div class="legend"><span class="sk sk-sm" style="width: 90px"></span><span class="sk sk-sm" style="width: 170px"></span><span class="sk sk-sm" style="width: 110px"></span><span class="sk sk-sm" style="width: 90px"></span></div></div>
+  <div class="filters">
+    <div class="pills" role="group" aria-label="Filter by status">
+      <button type="button" aria-pressed="true" disabled="disabled">All</button>
+      <button type="button" aria-pressed="false" disabled="disabled">Needs sign-off</button>
+      <button type="button" aria-pressed="false" disabled="disabled">In progress</button>
+      <button type="button" aria-pressed="false" disabled="disabled">Waiting</button>
+      <button type="button" aria-pressed="false" disabled="disabled">Decided</button>
+    </div>
+    <div class="search"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><label class="visually-hidden" for="q">Search</label><input id="q" type="search" placeholder="Supplier, invoice, SIREN" disabled="disabled"></div>
+  </div>
+  <div class="groups">
+    <p class="state-line" role="status"><svg class="icon spin" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.2-8.56"></path></svg>Loading the queue…</p>
+    <section><div class="group-head"><span class="sk sk-sm" style="width: 140px"></span></div>
+<div class="rows"><table class="rowtable" aria-hidden="true"><tbody><tr><td class="pos"><span class="sk w60"></span></td><td class="sup"><span class="sk w70"></span><span class="sk sk-sm w40"></span></td><td class="w-inv"><span class="sk w80"></span></td><td class="w-date"><span class="sk w70"></span></td><td class="r w-tot"><span class="sk w70 sk-r"></span></td><td class="w-st"><span class="sk sk-pill w60"></span></td><td class="w-dec"><span class="sk sk-pill w50"></span></td><td class="r w-amt"><span class="sk w70 sk-r"></span></td></tr><tr><td class="pos"><span class="sk w60"></span></td><td class="sup"><span class="sk w70"></span><span class="sk sk-sm w40"></span></td><td class="w-inv"><span class="sk w80"></span></td><td class="w-date"><span class="sk w70"></span></td><td class="r w-tot"><span class="sk w70 sk-r"></span></td><td class="w-st"><span class="sk sk-pill w60"></span></td><td class="w-dec"><span class="sk sk-pill w50"></span></td><td class="r w-amt"><span class="sk w70 sk-r"></span></td></tr><tr><td class="pos"><span class="sk w60"></span></td><td class="sup"><span class="sk w70"></span><span class="sk sk-sm w40"></span></td><td class="w-inv"><span class="sk w80"></span></td><td class="w-date"><span class="sk w70"></span></td><td class="r w-tot"><span class="sk w70 sk-r"></span></td><td class="w-st"><span class="sk sk-pill w60"></span></td><td class="w-dec"><span class="sk sk-pill w50"></span></td><td class="r w-amt"><span class="sk w70 sk-r"></span></td></tr></tbody></table></div></section>
+    <section><div class="group-head"><span class="sk sk-sm" style="width: 140px"></span></div>
+<div class="rows"><table class="rowtable" aria-hidden="true"><tbody><tr><td class="pos"><span class="sk w60"></span></td><td class="sup"><span class="sk w70"></span><span class="sk sk-sm w40"></span></td><td class="w-inv"><span class="sk w80"></span></td><td class="w-date"><span class="sk w70"></span></td><td class="r w-tot"><span class="sk w70 sk-r"></span></td><td class="w-st"><span class="sk sk-pill w60"></span></td><td class="w-dec"><span class="sk sk-pill w50"></span></td><td class="r w-amt"><span class="sk w70 sk-r"></span></td></tr><tr><td class="pos"><span class="sk w60"></span></td><td class="sup"><span class="sk w70"></span><span class="sk sk-sm w40"></span></td><td class="w-inv"><span class="sk w80"></span></td><td class="w-date"><span class="sk w70"></span></td><td class="r w-tot"><span class="sk w70 sk-r"></span></td><td class="w-st"><span class="sk sk-pill w60"></span></td><td class="w-dec"><span class="sk sk-pill w50"></span></td><td class="r w-amt"><span class="sk w70 sk-r"></span></td></tr><tr><td class="pos"><span class="sk w60"></span></td><td class="sup"><span class="sk w70"></span><span class="sk sk-sm w40"></span></td><td class="w-inv"><span class="sk w80"></span></td><td class="w-date"><span class="sk w70"></span></td><td class="r w-tot"><span class="sk w70 sk-r"></span></td><td class="w-st"><span class="sk sk-pill w60"></span></td><td class="w-dec"><span class="sk sk-pill w50"></span></td><td class="r w-amt"><span class="sk w70 sk-r"></span></td></tr><tr><td class="pos"><span class="sk w60"></span></td><td class="sup"><span class="sk w70"></span><span class="sk sk-sm w40"></span></td><td class="w-inv"><span class="sk w80"></span></td><td class="w-date"><span class="sk w70"></span></td><td class="r w-tot"><span class="sk w70 sk-r"></span></td><td class="w-st"><span class="sk sk-pill w60"></span></td><td class="w-dec"><span class="sk sk-pill w50"></span></td><td class="r w-amt"><span class="sk w70 sk-r"></span></td></tr></tbody></table></div></section>
+  </div>
+</main>
+</div>
+<script>
+/* Light / dark switch: remembers the choice, else follows the system setting. */
+(function () {
+  var app = document.querySelector('.app');
+  var saved = null;
+  try { saved = localStorage.getItem('threeway-theme'); } catch (e) {}
+  app.dataset.theme = saved || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      app.dataset.theme = app.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('threeway-theme', app.dataset.theme); } catch (e) {}
+    });
+  });
+
+  /* Queue pane (Desk): collapsible column on a laptop, drawer on a tablet. */
+  var toggles = document.querySelectorAll('[data-queue-toggle]');
+  if (!toggles.length) return;
+  var tablet = window.matchMedia('(max-width: 1179px)');
+  function sync() {
+    var q = app.dataset.queue;
+    var open = tablet.matches ? q === 'drawer-open' : q !== 'collapsed';
+    toggles.forEach(function (b) { if (b.hasAttribute('aria-expanded')) b.setAttribute('aria-expanded', String(open)); });
+  }
+  toggles.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var q = app.dataset.queue;
+      app.dataset.queue = tablet.matches ? (q === 'drawer-open' ? 'auto' : 'drawer-open') : (q === 'collapsed' ? 'auto' : 'collapsed');
+      sync();
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && app.dataset.queue === 'drawer-open') { app.dataset.queue = 'auto'; sync(); }
+  });
+  tablet.addEventListener('change', function () { if (app.dataset.queue === 'drawer-open') app.dataset.queue = 'auto'; sync(); });
+  sync();
+})();
+</script>
+</body>
+</html>

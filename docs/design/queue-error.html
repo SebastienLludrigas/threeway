@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice queue · error · ThreeWay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body style="margin:0">
+<div class="app" data-theme="light" data-queue="auto">
+<nav class="rail" aria-label="Main">
+  <a class="brand" href="queue.html" aria-label="ThreeWay"><svg class="logo-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="4" width="8" height="16" rx="2" fill="currentColor" opacity="0.35"></rect><rect x="8" y="4" width="8" height="16" rx="2" fill="currentColor" opacity="0.6"></rect><rect x="14" y="4" width="8" height="16" rx="2" fill="currentColor"></rect></svg></a>
+  <a class="nav" href="queue.html" aria-label="Invoice queue" aria-current="page"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"></path></svg></a>
+  <a class="nav" href="agent.html" aria-label="Agent instructions"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v14H6.5A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg></a>
+  <span class="spacer"></span>
+  <button type="button" class="theme-toggle" data-theme-toggle="" aria-label="Switch between light and dark mode"><svg class="icon i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg><svg class="icon i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
+  <span class="who" title="Brévaux Industries SAS">BI</span>
+</nav>
+<main class="pane-main">
+  <div class="topline">
+    <div><h1>Invoice queue</h1><div class="ctx"><span><b>Brévaux Industries SAS</b> · accounts payable</span><span>Reference date <b>2 December 2026</b></span></div></div>
+    <span class="live live-err">Live updates paused</span>
+  </div>
+  
+  <div class="filters">
+    <div class="pills" role="group" aria-label="Filter by status">
+      <button type="button" aria-pressed="true" disabled="disabled">All</button>
+      <button type="button" aria-pressed="false" disabled="disabled">Needs sign-off</button>
+      <button type="button" aria-pressed="false" disabled="disabled">In progress</button>
+      <button type="button" aria-pressed="false" disabled="disabled">Waiting</button>
+      <button type="button" aria-pressed="false" disabled="disabled">Decided</button>
+    </div>
+    <div class="search"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><label class="visually-hidden" for="q">Search</label><input id="q" type="search" placeholder="Supplier, invoice, SIREN" disabled="disabled"></div>
+  </div>
+  <div class="groups"><section class="state-panel is-error" role="alert" aria-labelledby="err-title">
+    <span class="state-icon"><svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"></path><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg></span>
+    <h2 id="err-title">The queue couldn't be loaded</h2>
+    <p>ThreeWay's server didn't answer, so the invoices and their statuses aren't shown. Nothing was changed: no decision, payment or sign-off was recorded.</p>
+    <div class="state-actions"><button type="button" class="btn btn-primary"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 3v5h5"></path><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16M20 21v-5h-5"></path></svg>Try again</button><span class="retry">Trying again automatically in <b>5 s</b></span></div>
+    <details class="state-details"><summary><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>Technical details</summary>
+      <dl><dt>Request</dt><dd class="mono">GET /invoices (list_invoices)</dd><dt>Error</dt><dd class="mono">Connection refused · no response after 3 tries</dd><dt>Last success</dt><dd class="mono">none since the page opened</dd><dt>Time</dt><dd class="mono">2 Dec 2026, 14:32:51</dd></dl>
+    </details>
+  </section></div>
+</main>
+</div>
+<script>
+/* Light / dark switch: remembers the choice, else follows the system setting. */
+(function () {
+  var app = document.querySelector('.app');
+  var saved = null;
+  try { saved = localStorage.getItem('threeway-theme'); } catch (e) {}
+  app.dataset.theme = saved || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      app.dataset.theme = app.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('threeway-theme', app.dataset.theme); } catch (e) {}
+    });
+  });
+
+  /* Queue pane (Desk): collapsible column on a laptop, drawer on a tablet. */
+  var toggles = document.querySelectorAll('[data-queue-toggle]');
+  if (!toggles.length) return;
+  var tablet = window.matchMedia('(max-width: 1179px)');
+  function sync() {
+    var q = app.dataset.queue;
+    var open = tablet.matches ? q === 'drawer-open' : q !== 'collapsed';
+    toggles.forEach(function (b) { if (b.hasAttribute('aria-expanded')) b.setAttribute('aria-expanded', String(open)); });
+  }
+  toggles.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var q = app.dataset.queue;
+      app.dataset.queue = tablet.matches ? (q === 'drawer-open' ? 'auto' : 'drawer-open') : (q === 'collapsed' ? 'auto' : 'collapsed');
+      sync();
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && app.dataset.queue === 'drawer-open') { app.dataset.queue = 'auto'; sync(); }
+  });
+  tablet.addEventListener('change', function () { if (app.dataset.queue === 'drawer-open') app.dataset.queue = 'auto'; sync(); });
+  sync();
+})();
+</script>
+</body>
+</html>
