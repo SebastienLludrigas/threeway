@@ -80,3 +80,6 @@ tmp/
 
 # French translations of docs/, kept on the owner's machine
 docs-fr/
+
+# Jupyter
+.ipynb_checkpoints/

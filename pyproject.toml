@@ -1,0 +1,33 @@
+[project]
+name = "threeway"
+version = "0.1.0"
+description = "An AI agent that works the queue of supplier invoices, with a dashboard for the team."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "factur-x>=7.10",
+    "pypdf>=7.3.1",
+    "python-stdnum>=2.2",
+    "reportlab>=5.1.3",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["datagen"]
+
+[tool.ruff]
+line-length = 100
+
+[dependency-groups]
+dev = [
+    "jupyter>=1.1.1",
+    "pandas>=3.1.2",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = ["backend", "datagen"]
+module-root = ""

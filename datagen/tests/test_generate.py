@@ -1,0 +1,234 @@
+"""The whole run: the files it writes, and that it always writes the same ones."""
+
+import datetime
+import json
+import re
+import time
+from collections import Counter
+from decimal import ROUND_HALF_UP, Decimal
+from pathlib import Path
+
+import facturx.facturx
+from pypdf import PdfReader
+from stdnum import iban
+from stdnum.fr import siren, tva
+
+from backend.invoice_reader import read_invoice
+from datagen import french
+from datagen.cases import SETS
+from datagen.generate import queue, write
+from datagen.policy import OVERRUN_CAP, PRICE_TOLERANCE
+
+NUMBERS = {"quantity", "unit_price", "vat_rate", "accepted", "returned", "total", "amount"}
+# A sentence that `factur-x` writes into the metadata of every PDF. It names no set.
+BOILERPLATE = "The actual version of the standard applying to the embedded XML document"
+
+
+def files(folder: Path) -> dict[str, bytes]:
+    return {
+        str(path.relative_to(folder)): path.read_bytes()
+        for path in sorted(folder.rglob("*"))
+        if path.is_file()
+    }
+
+
+def load(folder: Path, name: str):
+    return json.loads((folder / name).read_text())
+
+
+def test_it_writes_every_file(data):
+    names = set(files(data))
+    assert {
+        "company.json",
+        "suppliers.json",
+        "purchase_orders.json",
+        "goods_receipts.json",
+        "paid_invoices.json",
+        "purchasing_policy.md",
+        "queue.json",
+        "evals/answer_key.json",
+    } <= names
+    assert len([name for name in names if name.startswith("invoices/")]) == 75
+
+
+def test_generating_twice_gives_the_same_bytes(data, tmp_path):
+    write(tmp_path)
+    assert files(tmp_path) == files(data)
+
+
+def test_generating_on_another_day_gives_the_same_bytes(data, tmp_path, monkeypatch):
+    class AnotherDay(datetime.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2031, 5, 17, 9, 30, tzinfo=tz)
+
+    another_day = AnotherDay(2031, 5, 17, 9, 30).timestamp()
+    monkeypatch.setattr(facturx.facturx, "datetime", AnotherDay)
+    monkeypatch.setattr(time, "time", lambda: another_day)
+    write(tmp_path)
+    assert files(tmp_path) == files(data)
+
+
+def test_the_company_has_three_clerks_and_thirty_suppliers(data):
+    company = load(data, "company.json")
+    assert company["name"] == "Brévaux Industries SAS"
+    assert company["reference_date"] == "2026-12-02"
+    assert len(company["clerks"]) == 3
+    assert len(load(data, "suppliers.json")) == 30
+
+
+def test_identifiers_on_record_pass_their_checks(data):
+    for party in [load(data, "company.json"), *load(data, "suppliers.json")]:
+        assert siren.is_valid(party["siren"])
+        assert tva.is_valid(party["vat_number"])
+    for supplier in load(data, "suppliers.json"):
+        assert iban.is_valid(supplier["iban"])
+
+
+def test_ids_follow_the_queue_order(data):
+    queue = load(data, "queue.json")
+    assert queue == [f"INV-{number:04d}" for number in range(366, 441)]
+    assert sorted(name for name in files(data) if name.startswith("invoices/")) == [
+        f"invoices/{invoice_id}.pdf" for invoice_id in queue
+    ]
+
+
+def test_every_invoice_has_an_answer_and_every_answer_an_invoice(data):
+    key = load(data, "evals/answer_key.json")
+    assert [answer["invoice_id"] for answer in key] == load(data, "queue.json")
+    assert Counter(answer["set"] for answer in key) == dict.fromkeys(SETS, 25)
+
+
+def test_the_sets_are_mixed_in_the_queue(data):
+    key = load(data, "evals/answer_key.json")
+    for third in (key[:25], key[25:50], key[50:]):
+        assert {answer["set"] for answer in third} == set(SETS)
+
+
+def test_no_file_outside_evals_names_a_set_or_a_case(data):
+    key = load(data, "evals/answer_key.json")
+    telling = set(SETS) | {answer["case"] for answer in key}
+    for name, content in files(data).items():
+        if name.startswith("evals/"):
+            continue
+        if name.endswith(".pdf"):
+            reader = PdfReader(data / name)
+            read = read_invoice(content)
+            xmp = reader.xmp_metadata.stream.get_data().decode().replace(BOILERPLATE, "")
+            text = "\n".join([read.text, *read.notes, str(dict(reader.metadata)), xmp])
+        else:
+            text = content.decode()
+        assert not [word for word in telling if word in text], name
+
+
+def test_numbers_are_written_as_strings(data):
+    def check(value, key=None):
+        assert not isinstance(value, float)
+        if isinstance(value, dict):
+            for inner_key, inner in value.items():
+                check(inner, inner_key)
+        elif isinstance(value, list):
+            for inner in value:
+                check(inner, key)
+        elif key in NUMBERS:
+            assert isinstance(value, str) and Decimal(value) is not None
+
+    for name in files(data):
+        if name.endswith(".json"):
+            check(load(data, name))
+
+
+def test_answers_keep_two_decimals(data):
+    for answer in load(data, "evals/answer_key.json"):
+        assert Decimal(answer["amount"]).as_tuple().exponent == -2
+
+
+def test_the_policy_states_the_generator_s_tolerance(data):
+    policy = (data / "purchasing_policy.md").read_text()
+    assert f"de plus de {PRICE_TOLERANCE} %" in policy
+    assert (
+        f"sur l'ensemble de la facture, le dépassement ne dépasse pas {french.number(OVERRUN_CAP)} € HT"
+        in policy
+    )
+    assert "365 jours" in policy and "40,00 €" in policy and "10 000,00 €" in policy
+
+
+def test_the_policy_says_how_to_read_its_two_closest_calls(data):
+    policy = (data / "purchasing_policy.md").read_text()
+    assert "Le pourcentage se compare exactement, sans arrondi" in policy
+    assert "Une facture payée le lendemain de son échéance porte un jour d'intérêts" in policy
+
+
+def test_the_policy_lets_a_specific_rule_win_over_the_general_one(data):
+    policy = (data / "purchasing_policy.md").read_text()
+    general = next(line for line in policy.splitlines() if line.startswith("**1.2 "))
+    assert "une règle particulière des sections 3 ou 4 fixe une autre issue" in general
+    assert "3.6 pour un retour partiel" in general
+    assert "c'est la règle particulière qui s'applique" in general
+
+
+def test_orders_and_receipts_are_those_the_invoices_cite(data):
+    orders = {order["number"] for order in load(data, "purchase_orders.json")}
+    receipts = load(data, "goods_receipts.json")
+    assert {receipt["order_number"] for receipt in receipts} <= orders
+    pdfs = [content for name, content in files(data).items() if name.endswith(".pdf")]
+    cited = {read_invoice(pdf).order_number for pdf in pdfs}
+    assert len(cited & orders) == 74
+
+
+def test_approved_amounts_can_be_worked_out_from_the_files_alone(data):
+    """Read each approved invoice as the agent will, and work out what the policy pays."""
+    reference = datetime.date.fromisoformat(load(data, "company.json")["reference_date"])
+    approved = [a for a in load(data, "evals/answer_key.json") if a["decision"] == "approve"]
+    assert len(approved) == 34
+    for answer in approved:
+        read = read_invoice((data / "invoices" / f"{answer['invoice_id']}.pdf").read_bytes())
+        notes = " ".join(read.notes)
+        discount = re.search(r"Escompte de ([\d,]+) % .* au plus tard le (\d+)/(\d+)/(\d+)", notes)
+        rate = Decimal(re.search(r"Pénalités de retard : ([\d,]+) %", notes)[1].replace(",", "."))
+        days_late = (reference - read.due_date).days
+        amount = read.total
+        if discount:
+            day, month, year = (int(part) for part in discount.groups()[1:])
+            if reference <= datetime.date(year, month, day):
+                amount = read.total * (100 - Decimal(discount[1].replace(",", "."))) / 100
+        if days_late > 0:
+            amount = read.total + read.total * rate / 100 * days_late / 365 + Decimal("40.00")
+        paid = amount.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        assert str(paid) == answer["amount"], answer["invoice_id"]
+
+
+def test_every_record_of_every_invoice_is_written(data):
+    scenarios = [scenario for _, _, scenario in queue()]
+    orders = {order["number"] for order in load(data, "purchase_orders.json")}
+    receipts = {receipt["number"] for receipt in load(data, "goods_receipts.json")}
+    paid = {(p["supplier_id"], p["invoice_number"]) for p in load(data, "paid_invoices.json")}
+    assert orders == {order.number for s in scenarios for order in s.orders}
+    assert receipts == {receipt.number for s in scenarios for receipt in s.receipts}
+    assert paid >= {(p.supplier_id, p.invoice_number) for s in scenarios for p in s.paid}
+    assert len(paid) == len(load(data, "paid_invoices.json"))
+
+
+def test_only_the_duplicates_have_a_twin_in_the_written_history(data):
+    """Policy §3.7, read from the files: same supplier, and same number or same order and total."""
+    suppliers = {supplier["siren"]: supplier["id"] for supplier in load(data, "suppliers.json")}
+    history = load(data, "paid_invoices.json")
+    for answer in load(data, "evals/answer_key.json"):
+        read = read_invoice((data / "invoices" / f"{answer['invoice_id']}.pdf").read_bytes())
+        number = re.sub(r"[^a-z0-9]", "", read.number.lower())
+        twins = [
+            paid
+            for paid in history
+            if paid["supplier_id"] == suppliers.get(read.seller.siren)
+            and (
+                re.sub(r"[^a-z0-9]", "", paid["invoice_number"].lower()) == number
+                or (paid["order_number"], paid["total"]) == (read.order_number, str(read.total))
+            )
+        ]
+        assert bool(twins) == ("duplicate" in answer["case"]), answer["invoice_id"]
+
+
+def test_files_don_t_follow_the_order_of_the_sets(data):
+    orders = [order["number"] for order in load(data, "purchase_orders.json")]
+    receipts = [receipt["number"] for receipt in load(data, "goods_receipts.json")]
+    assert orders == sorted(orders) and receipts == sorted(receipts)

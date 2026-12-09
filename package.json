@@ -1,0 +1,8 @@
+{
+  "name": "threeway",
+  "private": true,
+  "scripts": {
+    "generate": "uv run -m datagen",
+    "test": "uv run pytest"
+  }
+}

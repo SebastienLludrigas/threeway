@@ -1,0 +1,1429 @@
+[
+  {
+    "number": "GR-57813",
+    "order_number": "PO-24383",
+    "date": "2026-11-21",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Entretien machine à café",
+        "accepted": "22",
+        "returned": "0"
+      },
+      {
+        "description": "Café grains arabica 1 kg",
+        "accepted": "14",
+        "returned": "0"
+      },
+      {
+        "description": "Sucre bûchettes, carton de 500",
+        "accepted": "233",
+        "returned": "0"
+      },
+      {
+        "description": "Thé noir, boîte de 100 sachets",
+        "accepted": "95",
+        "returned": "0"
+      },
+      {
+        "description": "Gobelets carton 20 cl, lot de 1000",
+        "accepted": "39",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-57816",
+    "order_number": "PO-24125",
+    "date": "2026-11-26",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Déplacement technicien",
+        "accepted": "9",
+        "returned": "0"
+      },
+      {
+        "description": "Remplacement compresseur",
+        "accepted": "1",
+        "returned": "0"
+      },
+      {
+        "description": "Entretien groupe froid",
+        "accepted": "1",
+        "returned": "0"
+      },
+      {
+        "description": "Recharge fluide frigorigène (kg)",
+        "accepted": "19",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-57840",
+    "order_number": "PO-24162",
+    "date": "2026-11-10",
+    "place": "Quai A, Vénissieux",
+    "lines": [
+      {
+        "description": "Peinture époxy grise, pot 20 kg",
+        "accepted": "16",
+        "returned": "0"
+      },
+      {
+        "description": "Apprêt antirouille, pot 5 kg",
+        "accepted": "30",
+        "returned": "0"
+      },
+      {
+        "description": "Diluant, bidon 5 L",
+        "accepted": "40",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-57843",
+    "order_number": "PO-24434",
+    "date": "2026-11-10",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Lubrifiant chaîne, aérosol",
+        "accepted": "20",
+        "returned": "7"
+      },
+      {
+        "description": "Huile de coupe soluble, bidon 20 L",
+        "accepted": "11",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-57864",
+    "order_number": "PO-24558",
+    "date": "2026-11-15",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Ruban adhésif kraft, lot de 36",
+        "accepted": "26",
+        "returned": "0"
+      },
+      {
+        "description": "Carton double cannelure 600 × 400 × 400",
+        "accepted": "827",
+        "returned": "0"
+      },
+      {
+        "description": "Film étirable 23 µm, bobine",
+        "accepted": "43",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-57885",
+    "order_number": "PO-24426",
+    "date": "2026-11-07",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Analyse métallographique",
+        "accepted": "22",
+        "returned": "0"
+      },
+      {
+        "description": "Contrôle dimensionnel, lot",
+        "accepted": "33",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-57901",
+    "order_number": "PO-24015",
+    "date": "2026-11-19",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Location benne (mois)",
+        "accepted": "6",
+        "returned": "0"
+      },
+      {
+        "description": "Traitement déchets industriels (tonne)",
+        "accepted": "7",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-57916",
+    "order_number": "PO-24454",
+    "date": "2026-11-14",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Licence GPAO, poste annuel",
+        "accepted": "10",
+        "returned": "0"
+      },
+      {
+        "description": "Paramétrage (heure)",
+        "accepted": "20",
+        "returned": "0"
+      },
+      {
+        "description": "Maintenance annuelle GPAO",
+        "accepted": "1",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-57918",
+    "order_number": "PO-24515",
+    "date": "2026-11-18",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Licence GPAO, poste annuel",
+        "accepted": "3",
+        "returned": "1"
+      },
+      {
+        "description": "Maintenance annuelle GPAO",
+        "accepted": "1",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-57928",
+    "order_number": "PO-24030",
+    "date": "2026-11-19",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Gaz argon, bouteille B50",
+        "accepted": "40",
+        "returned": "0"
+      },
+      {
+        "description": "Fil de soudage MIG 1 mm, bobine 15 kg",
+        "accepted": "12",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-57937",
+    "order_number": "PO-24499",
+    "date": "2026-11-21",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Traitement déchets industriels (tonne)",
+        "accepted": "2",
+        "returned": "0"
+      },
+      {
+        "description": "Bordereau de suivi",
+        "accepted": "49",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-57943",
+    "order_number": "PO-24414",
+    "date": "2026-11-23",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Papier A4 80 g, carton de 5 ramettes",
+        "accepted": "42",
+        "returned": "0"
+      },
+      {
+        "description": "Classeurs à levier, lot de 10",
+        "accepted": "54",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-57951",
+    "order_number": "PO-24420",
+    "date": "2026-11-08",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Panneau MDF 19 mm",
+        "accepted": "32",
+        "returned": "0"
+      },
+      {
+        "description": "Palette de calage sur mesure",
+        "accepted": "86",
+        "returned": "0"
+      },
+      {
+        "description": "Tasseau sapin 40 × 40, 3 m",
+        "accepted": "48",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-57958",
+    "order_number": "PO-24448",
+    "date": "2026-11-24",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Location nacelle 12 m (jour)",
+        "accepted": "4",
+        "returned": "0"
+      },
+      {
+        "description": "Transport aller-retour",
+        "accepted": "5",
+        "returned": "0"
+      },
+      {
+        "description": "Location chariot élévateur (jour)",
+        "accepted": "8",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-57959",
+    "order_number": "PO-24137",
+    "date": "2026-11-05",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Stylos bille, boîte de 50",
+        "accepted": "0",
+        "returned": "22"
+      },
+      {
+        "description": "Cartouche toner noir",
+        "accepted": "21",
+        "returned": "0"
+      },
+      {
+        "description": "Papier A4 80 g, carton de 5 ramettes",
+        "accepted": "45",
+        "returned": "0"
+      },
+      {
+        "description": "Classeurs à levier, lot de 10",
+        "accepted": "29",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-57960",
+    "order_number": "PO-24414",
+    "date": "2026-11-22",
+    "place": "Quai A, Vénissieux",
+    "lines": [
+      {
+        "description": "Papier A4 80 g, carton de 5 ramettes",
+        "accepted": "1",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-57975",
+    "order_number": "PO-24237",
+    "date": "2026-11-20",
+    "place": "Quai A, Vénissieux",
+    "lines": [
+      {
+        "description": "Mandrin de perçage 13 mm",
+        "accepted": "24",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-57979",
+    "order_number": "PO-24044",
+    "date": "2026-11-13",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Plaquettes de tournage, boîte de 10",
+        "accepted": "1",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-57994",
+    "order_number": "PO-24399",
+    "date": "2026-10-08",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Cadenas laiton 50 mm",
+        "accepted": "103",
+        "returned": "0"
+      },
+      {
+        "description": "Gants de manutention, lot de 12 paires",
+        "accepted": "78",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-57996",
+    "order_number": "PO-24226",
+    "date": "2026-11-27",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Palette de calage sur mesure",
+        "accepted": "17",
+        "returned": "0"
+      },
+      {
+        "description": "Tasseau sapin 40 × 40, 3 m",
+        "accepted": "53",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-57998",
+    "order_number": "PO-24335",
+    "date": "2026-11-09",
+    "place": "Quai A, Vénissieux",
+    "lines": [
+      {
+        "description": "Maintenance alarme intrusion",
+        "accepted": "2",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58004",
+    "order_number": "PO-24012",
+    "date": "2026-11-23",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Gaz argon, bouteille B50",
+        "accepted": "40",
+        "returned": "0"
+      },
+      {
+        "description": "Fil de soudage MIG 1 mm, bobine 15 kg",
+        "accepted": "12",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58023",
+    "order_number": "PO-24385",
+    "date": "2026-11-08",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Location nacelle 12 m (jour)",
+        "accepted": "2",
+        "returned": "0"
+      },
+      {
+        "description": "Assurance bris de machine",
+        "accepted": "54",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58029",
+    "order_number": "PO-24356",
+    "date": "2026-11-08",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Classeurs à levier, lot de 10",
+        "accepted": "76",
+        "returned": "0"
+      },
+      {
+        "description": "Papier A4 80 g, carton de 5 ramettes",
+        "accepted": "49",
+        "returned": "0"
+      },
+      {
+        "description": "Stylos bille, boîte de 50",
+        "accepted": "150",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58046",
+    "order_number": "PO-24268",
+    "date": "2026-11-16",
+    "place": "Quai A, Vénissieux",
+    "lines": [
+      {
+        "description": "Caisson mobile 3 tiroirs",
+        "accepted": "3",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58062",
+    "order_number": "PO-24441",
+    "date": "2026-10-08",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Bâche polyester 4 × 6 m",
+        "accepted": "23",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58075",
+    "order_number": "PO-24131",
+    "date": "2026-11-19",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Armoire haute à rideaux",
+        "accepted": "2",
+        "returned": "0"
+      },
+      {
+        "description": "Caisson mobile 3 tiroirs",
+        "accepted": "9",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58078",
+    "order_number": "PO-24070",
+    "date": "2026-10-27",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Télésurveillance, abonnement mensuel",
+        "accepted": "8",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58080",
+    "order_number": "PO-24563",
+    "date": "2026-10-30",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Entretien groupe froid",
+        "accepted": "1",
+        "returned": "0"
+      },
+      {
+        "description": "Remplacement compresseur",
+        "accepted": "1",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58127",
+    "order_number": "PO-24099",
+    "date": "2026-11-12",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Support de formation",
+        "accepted": "22",
+        "returned": "0"
+      },
+      {
+        "description": "Audit sécurité",
+        "accepted": "1",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58138",
+    "order_number": "PO-24275",
+    "date": "2026-10-14",
+    "place": "Quai A, Vénissieux",
+    "lines": [
+      {
+        "description": "Tasseau sapin 40 × 40, 3 m",
+        "accepted": "250",
+        "returned": "0"
+      },
+      {
+        "description": "Panneau MDF 19 mm",
+        "accepted": "21",
+        "returned": "0"
+      },
+      {
+        "description": "Palette de calage sur mesure",
+        "accepted": "51",
+        "returned": "0"
+      },
+      {
+        "description": "Panneau contreplaqué 18 mm, 2500 × 1250",
+        "accepted": "29",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58181",
+    "order_number": "PO-24477",
+    "date": "2026-11-15",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Bâche polyester 4 × 6 m",
+        "accepted": "11",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58189",
+    "order_number": "PO-24427",
+    "date": "2026-11-07",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Sucre bûchettes, carton de 500",
+        "accepted": "66",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58194",
+    "order_number": "PO-24052",
+    "date": "2026-11-12",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Étalonnage comparateur",
+        "accepted": "26",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58201",
+    "order_number": "PO-24249",
+    "date": "2026-11-07",
+    "place": "Quai A, Vénissieux",
+    "lines": [
+      {
+        "description": "Fauteuil de bureau ergonomique",
+        "accepted": "5",
+        "returned": "0"
+      },
+      {
+        "description": "Caisson mobile 3 tiroirs",
+        "accepted": "7",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58205",
+    "order_number": "PO-24367",
+    "date": "2026-11-22",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Pantalon de travail",
+        "accepted": "15",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58206",
+    "order_number": "PO-24025",
+    "date": "2026-11-10",
+    "place": "Quai A, Vénissieux",
+    "lines": [
+      {
+        "description": "Rapport d'essai certifié",
+        "accepted": "18",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58218",
+    "order_number": "PO-24446",
+    "date": "2026-11-08",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Bâche polyester 4 × 6 m",
+        "accepted": "0",
+        "returned": "7"
+      },
+      {
+        "description": "Chiffons d'essuyage, carton 10 kg",
+        "accepted": "69",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58228",
+    "order_number": "PO-24554",
+    "date": "2026-11-13",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Remplacement tableau électrique, atelier B",
+        "accepted": "1",
+        "returned": "0"
+      },
+      {
+        "description": "Main-d'œuvre électricien (heures)",
+        "accepted": "6",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58236",
+    "order_number": "PO-24060",
+    "date": "2026-11-14",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Licence GPAO, poste annuel",
+        "accepted": "10",
+        "returned": "0"
+      },
+      {
+        "description": "Paramétrage (heure)",
+        "accepted": "20",
+        "returned": "0"
+      },
+      {
+        "description": "Maintenance annuelle GPAO",
+        "accepted": "1",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58247",
+    "order_number": "PO-24513",
+    "date": "2026-11-15",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Entretien groupe froid",
+        "accepted": "1",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58248",
+    "order_number": "PO-24361",
+    "date": "2026-11-07",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Rapport d'essai certifié",
+        "accepted": "16",
+        "returned": "0"
+      },
+      {
+        "description": "Contrôle dimensionnel, lot",
+        "accepted": "6",
+        "returned": "0"
+      },
+      {
+        "description": "Analyse métallographique",
+        "accepted": "2",
+        "returned": "0"
+      },
+      {
+        "description": "Essai de traction",
+        "accepted": "17",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58266",
+    "order_number": "PO-24467",
+    "date": "2026-11-07",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Cartouche toner noir",
+        "accepted": "19",
+        "returned": "0"
+      },
+      {
+        "description": "Classeurs à levier, lot de 10",
+        "accepted": "7",
+        "returned": "0"
+      },
+      {
+        "description": "Stylos bille, boîte de 50",
+        "accepted": "113",
+        "returned": "0"
+      },
+      {
+        "description": "Papier A4 80 g, carton de 5 ramettes",
+        "accepted": "19",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58280",
+    "order_number": "PO-24458",
+    "date": "2026-11-21",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Thé noir, boîte de 100 sachets",
+        "accepted": "260",
+        "returned": "0"
+      },
+      {
+        "description": "Café grains arabica 1 kg",
+        "accepted": "110",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58287",
+    "order_number": "PO-24491",
+    "date": "2026-11-20",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Apprêt antirouille, pot 5 kg",
+        "accepted": "33",
+        "returned": "0"
+      },
+      {
+        "description": "Peinture époxy grise, pot 20 kg",
+        "accepted": "6",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58299",
+    "order_number": "PO-24334",
+    "date": "2026-11-23",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Fer plat 40 × 5, 6 m",
+        "accepted": "18",
+        "returned": "0"
+      },
+      {
+        "description": "Transport et livraison",
+        "accepted": "1",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58320",
+    "order_number": "PO-24335",
+    "date": "2026-11-10",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Maintenance alarme intrusion",
+        "accepted": "3",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58322",
+    "order_number": "PO-24381",
+    "date": "2026-11-21",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Panneau MDF 19 mm",
+        "accepted": "10",
+        "returned": "0"
+      },
+      {
+        "description": "Palette de calage sur mesure",
+        "accepted": "98",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58323",
+    "order_number": "PO-24136",
+    "date": "2026-11-15",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Location benne (mois)",
+        "accepted": "13",
+        "returned": "0"
+      },
+      {
+        "description": "Traitement déchets industriels (tonne)",
+        "accepted": "5",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58333",
+    "order_number": "PO-24044",
+    "date": "2026-11-14",
+    "place": "Quai A, Vénissieux",
+    "lines": [
+      {
+        "description": "Plaquettes de tournage, boîte de 10",
+        "accepted": "21",
+        "returned": "0"
+      },
+      {
+        "description": "Mandrin de perçage 13 mm",
+        "accepted": "12",
+        "returned": "0"
+      },
+      {
+        "description": "Jeu de clés mixtes",
+        "accepted": "16",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58334",
+    "order_number": "PO-24419",
+    "date": "2026-11-05",
+    "place": "Quai A, Vénissieux",
+    "lines": [
+      {
+        "description": "Stylos bille, boîte de 50",
+        "accepted": "129",
+        "returned": "0"
+      },
+      {
+        "description": "Papier A4 80 g, carton de 5 ramettes",
+        "accepted": "55",
+        "returned": "0"
+      },
+      {
+        "description": "Cartouche toner noir",
+        "accepted": "20",
+        "returned": "0"
+      },
+      {
+        "description": "Classeurs à levier, lot de 10",
+        "accepted": "28",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58340",
+    "order_number": "PO-24353",
+    "date": "2026-11-07",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Ruban adhésif kraft, lot de 36",
+        "accepted": "5",
+        "returned": "0"
+      },
+      {
+        "description": "Palette bois 800 × 1200",
+        "accepted": "112",
+        "returned": "0"
+      },
+      {
+        "description": "Film étirable 23 µm, bobine",
+        "accepted": "102",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58349",
+    "order_number": "PO-24186",
+    "date": "2026-11-24",
+    "place": "Quai A, Vénissieux",
+    "lines": [
+      {
+        "description": "Tôle acier S235 2 mm, 1000 × 2000",
+        "accepted": "100",
+        "returned": "0"
+      },
+      {
+        "description": "Cornière 50 × 50 × 5, 6 m",
+        "accepted": "50",
+        "returned": "0"
+      },
+      {
+        "description": "Fer plat 40 × 5, 6 m",
+        "accepted": "100",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58356",
+    "order_number": "PO-24421",
+    "date": "2026-11-16",
+    "place": "Quai A, Vénissieux",
+    "lines": [
+      {
+        "description": "Vis TH M8 × 40, boîte de 200",
+        "accepted": "52",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58366",
+    "order_number": "PO-24397",
+    "date": "2026-11-28",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Paramétrage (heure)",
+        "accepted": "3",
+        "returned": "0"
+      },
+      {
+        "description": "Licence GPAO, poste annuel",
+        "accepted": "2",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58378",
+    "order_number": "PO-24403",
+    "date": "2026-11-21",
+    "place": "Quai A, Vénissieux",
+    "lines": [
+      {
+        "description": "Cartes de visite, boîte de 250",
+        "accepted": "35",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58385",
+    "order_number": "PO-24155",
+    "date": "2026-11-25",
+    "place": "Quai A, Vénissieux",
+    "lines": [
+      {
+        "description": "Livraison",
+        "accepted": "34",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58391",
+    "order_number": "PO-24046",
+    "date": "2026-11-17",
+    "place": "Quai A, Vénissieux",
+    "lines": [
+      {
+        "description": "Tasseau sapin 40 × 40, 3 m",
+        "accepted": "123",
+        "returned": "0"
+      },
+      {
+        "description": "Palette de calage sur mesure",
+        "accepted": "51",
+        "returned": "0"
+      },
+      {
+        "description": "Panneau contreplaqué 18 mm, 2500 × 1250",
+        "accepted": "26",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58430",
+    "order_number": "PO-24097",
+    "date": "2026-11-21",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Fauteuil de bureau ergonomique",
+        "accepted": "7",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58448",
+    "order_number": "PO-24423",
+    "date": "2026-11-14",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Stylos bille, boîte de 50",
+        "accepted": "126",
+        "returned": "0"
+      },
+      {
+        "description": "Papier A4 80 g, carton de 5 ramettes",
+        "accepted": "55",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58468",
+    "order_number": "PO-24007",
+    "date": "2026-11-24",
+    "place": "Quai A, Vénissieux",
+    "lines": [
+      {
+        "description": "Certificat d'étalonnage",
+        "accepted": "7",
+        "returned": "0"
+      },
+      {
+        "description": "Étalonnage pied à coulisse",
+        "accepted": "7",
+        "returned": "0"
+      },
+      {
+        "description": "Étalonnage micromètre",
+        "accepted": "23",
+        "returned": "0"
+      },
+      {
+        "description": "Étalonnage comparateur",
+        "accepted": "55",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58483",
+    "order_number": "PO-24576",
+    "date": "2026-11-22",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Bâche polyester 4 × 6 m",
+        "accepted": "8",
+        "returned": "0"
+      },
+      {
+        "description": "Veste de travail",
+        "accepted": "6",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58488",
+    "order_number": "PO-24562",
+    "date": "2026-11-08",
+    "place": "Quai B, Vénissieux",
+    "lines": [
+      {
+        "description": "Bâche polyester 4 × 6 m",
+        "accepted": "23",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58494",
+    "order_number": "PO-24196",
+    "date": "2026-11-22",
+    "place": "Quai A, Vénissieux",
+    "lines": [
+      {
+        "description": "Livraison",
+        "accepted": "33",
+        "returned": "0"
+      },
+      {
+        "description": "Azote, cadre de bouteilles",
+        "accepted": "2",
+        "returned": "0"
+      },
+      {
+        "description": "Location bouteilles (mois)",
+        "accepted": "98",
+        "returned": "0"
+      },
+      {
+        "description": "Propane, bouteille 35 kg",
+        "accepted": "4",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58525",
+    "order_number": "PO-24502",
+    "date": "2026-09-24",
+    "place": "Quai A, Vénissieux",
+    "lines": [
+      {
+        "description": "Cadenas laiton 50 mm",
+        "accepted": "29",
+        "returned": "0"
+      },
+      {
+        "description": "Gants de manutention, lot de 12 paires",
+        "accepted": "76",
+        "returned": "0"
+      },
+      {
+        "description": "Vis TH M8 × 40, boîte de 200",
+        "accepted": "58",
+        "returned": "0"
+      },
+      {
+        "description": "Forets HSS, coffret 19 pièces",
+        "accepted": "12",
+        "returned": "0"
+      },
+      {
+        "description": "Chevilles nylon 8 mm, boîte de 100",
+        "accepted": "200",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58527",
+    "order_number": "PO-24576",
+    "date": "2026-11-21",
+    "place": "Quai A, Vénissieux",
+    "lines": [
+      {
+        "description": "Bâche polyester 4 × 6 m",
+        "accepted": "3",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58534",
+    "order_number": "PO-24255",
+    "date": "2026-11-18",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Formation utilisateur (jour)",
+        "accepted": "1",
+        "returned": "0"
+      },
+      {
+        "description": "Maintenance annuelle GPAO",
+        "accepted": "1",
+        "returned": "0"
+      },
+      {
+        "description": "Licence GPAO, poste annuel",
+        "accepted": "2",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58538",
+    "order_number": "PO-24035",
+    "date": "2026-11-09",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Café grains arabica 1 kg",
+        "accepted": "100",
+        "returned": "0"
+      },
+      {
+        "description": "Gobelets carton 20 cl, lot de 1000",
+        "accepted": "8",
+        "returned": "0"
+      },
+      {
+        "description": "Sucre bûchettes, carton de 500",
+        "accepted": "27",
+        "returned": "0"
+      },
+      {
+        "description": "Entretien machine à café",
+        "accepted": "22",
+        "returned": "0"
+      },
+      {
+        "description": "Thé noir, boîte de 100 sachets",
+        "accepted": "133",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58540",
+    "order_number": "PO-24339",
+    "date": "2026-11-14",
+    "place": "Quai A, Vénissieux",
+    "lines": [
+      {
+        "description": "Formation habilitation électrique (jour)",
+        "accepted": "1",
+        "returned": "0"
+      },
+      {
+        "description": "Support de formation",
+        "accepted": "88",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58563",
+    "order_number": "PO-24347",
+    "date": "2026-11-15",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Sucre bûchettes, carton de 500",
+        "accepted": "73",
+        "returned": "0"
+      },
+      {
+        "description": "Café grains arabica 1 kg",
+        "accepted": "79",
+        "returned": "0"
+      },
+      {
+        "description": "Entretien machine à café",
+        "accepted": "3",
+        "returned": "0"
+      },
+      {
+        "description": "Thé noir, boîte de 100 sachets",
+        "accepted": "26",
+        "returned": "0"
+      },
+      {
+        "description": "Gobelets carton 20 cl, lot de 1000",
+        "accepted": "6",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58576",
+    "order_number": "PO-24544",
+    "date": "2026-11-18",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Livraison express colis",
+        "accepted": "24",
+        "returned": "0"
+      },
+      {
+        "description": "Transport palette Lyon–Marseille",
+        "accepted": "14",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58578",
+    "order_number": "PO-24507",
+    "date": "2026-11-12",
+    "place": "Atelier B, Vénissieux",
+    "lines": [
+      {
+        "description": "Location bouteilles (mois)",
+        "accepted": "24",
+        "returned": "0"
+      },
+      {
+        "description": "Propane, bouteille 35 kg",
+        "accepted": "9",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58592",
+    "order_number": "PO-24274",
+    "date": "2026-11-12",
+    "place": "Quai A, Vénissieux",
+    "lines": [
+      {
+        "description": "Papier A4 80 g, carton de 5 ramettes",
+        "accepted": "28",
+        "returned": "0"
+      }
+    ]
+  },
+  {
+    "number": "GR-58593",
+    "order_number": "PO-24598",
+    "date": "2026-11-18",
+    "place": "Quai A, Vénissieux",
+    "lines": [
+      {
+        "description": "Fer plat 40 × 5, 6 m",
+        "accepted": "70",
+        "returned": "0"
+      },
+      {
+        "description": "Cornière 50 × 50 × 5, 6 m",
+        "accepted": "10",
+        "returned": "0"
+      }
+    ]
+  }
+]

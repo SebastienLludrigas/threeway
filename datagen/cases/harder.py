@@ -1,0 +1,312 @@
+"""The harder set: cases that need careful reading or calculation."""
+
+from dataclasses import replace
+from datetime import timedelta
+from decimal import Decimal
+
+from datagen import amounts
+from datagen.cases.base import Case, Draw, Scenario, clean, some_lines, with_invoice, with_line
+from datagen.cases.standard import (
+    DISCOUNT_DAYS,
+    already_paid,
+    countable,
+    due,
+    received,
+    with_discount,
+)
+from datagen.company import REFERENCE_DATE
+from datagen.models import Discount, Line, Supplier
+from datagen.policy import OVERRUN_CAP, PRICE_TOLERANCE, RULES
+from datagen.suppliers import ITEMS, SUPPLIERS
+
+CENT = Decimal("0.01")
+AT_TOLERANCE = 1 + PRICE_TOLERANCE / 100
+
+
+def named(name: str) -> Supplier:
+    return next(s for s in SUPPLIERS if s.name == name)
+
+
+def lines_of(supplier: Supplier, *wanted: tuple[str, str, str]) -> tuple[Line, ...]:
+    """Lines of the supplier's items, each given as description, quantity and price."""
+    rates = {item.description: item.vat_rate for item in ITEMS[supplier.id]}
+    return tuple(Line(d, Decimal(q), Decimal(p), rates[d]) for d, q, p in wanted)
+
+
+def priced_by_half_euros(draw: Draw) -> Scenario:
+    """A clean one-line scenario whose price the tolerance moves by whole cents."""
+    choices = [
+        (supplier, item)
+        for supplier in SUPPLIERS
+        for item in ITEMS[supplier.id]
+        if item.unit_price >= 10 and item.unit_price % Decimal("0.50") == 0
+    ]
+    supplier, item = draw.rng.choice(choices)
+    quantity = Decimal(max(2, round(draw.rng.uniform(400, 1800) / float(item.unit_price))))
+    line = Line(item.description, quantity, item.unit_price, item.vat_rate)
+    return clean(draw, supplier=supplier, lines=(line,))
+
+
+def price_within_tolerance(draw: Draw) -> Scenario:
+    """A price above the order's, by less than the tolerance."""
+    scenario = priced_by_half_euros(draw)
+    rise = Decimal(draw.rng.choice(("0.5", "1", "1.5")))
+    price = scenario.invoice.lines[0].unit_price * (100 + rise) / 100
+    return with_line(scenario, 0, unit_price=amounts.to_cents(price))
+
+
+def price_at_tolerance(draw: Draw) -> Scenario:
+    """A price above the order's by exactly the tolerance."""
+    scenario = priced_by_half_euros(draw)
+    price = scenario.invoice.lines[0].unit_price * AT_TOLERANCE
+    return with_line(scenario, 0, unit_price=amounts.to_cents(price))
+
+
+def price_just_over_tolerance(draw: Draw) -> Scenario:
+    """A price one cent over what the tolerance allows."""
+    scenario = priced_by_half_euros(draw)
+    price = scenario.invoice.lines[0].unit_price * AT_TOLERANCE + CENT
+    return with_line(scenario, 0, unit_price=amounts.to_cents(price))
+
+
+def around_overrun_cap(draw: Draw, extra: Decimal) -> Scenario:
+    """One line billed above its order, inside the tolerance, for an overrun of the cap.
+
+    `extra` is added to the unit price that puts the invoice exactly at the cap.
+    """
+    supplier = named("Soudure Henry Fournitures")
+    lines = lines_of(
+        supplier,
+        ("Gaz argon, bouteille B50", "40", "88.00"),
+        ("Fil de soudage MIG 1 mm, bobine 15 kg", "12", "46.00"),
+    )
+    scenario = clean(draw, supplier=supplier, lines=lines)
+    price = lines[0].unit_price + OVERRUN_CAP / lines[0].quantity + extra
+    return with_line(scenario, 0, unit_price=price)
+
+
+def overrun_at_cap(draw: Draw) -> Scenario:
+    """A price inside the tolerance, for an overrun of exactly the cap."""
+    return around_overrun_cap(draw, Decimal(0))
+
+
+def overrun_over_cap(draw: Draw) -> Scenario:
+    """A price inside the tolerance, one cent a unit over what the cap allows."""
+    return around_overrun_cap(draw, CENT)
+
+
+def overrun_over_cap_across_lines(draw: Draw) -> Scenario:
+    """Every line billed above its order, each inside the tolerance and under the cap.
+
+    The overruns are €32.00, €24.00 and €12.00: together they are over the cap.
+    """
+    supplier = named("Peintures Guérin SAS")
+    lines = lines_of(
+        supplier,
+        ("Peinture époxy grise, pot 20 kg", "16", "148.00"),
+        ("Apprêt antirouille, pot 5 kg", "30", "54.00"),
+        ("Diluant, bidon 5 L", "40", "22.40"),
+    )
+    scenario = clean(draw, supplier=supplier, lines=lines)
+    for rank, price in enumerate(("150.00", "54.80", "22.70")):
+        scenario = with_line(scenario, rank, unit_price=Decimal(price))
+    return scenario
+
+
+def discount_last_day(draw: Draw) -> Scenario:
+    """A discount whose window closes on the reference date."""
+    issued = REFERENCE_DATE - timedelta(days=DISCOUNT_DAYS)
+    return with_discount(clean(draw, issued=issued), draw)
+
+
+def discount_day_after(draw: Draw) -> Scenario:
+    """A discount whose window closed the day before the reference date."""
+    issued = REFERENCE_DATE - timedelta(days=DISCOUNT_DAYS + 1)
+    return with_discount(clean(draw, issued=issued), draw)
+
+
+def due_today(draw: Draw) -> Scenario:
+    """An invoice due on the reference date: not late."""
+    return due(draw, 0)
+
+
+def one_day_late(draw: Draw) -> Scenario:
+    """An invoice due the day before the reference date."""
+    return due(draw, 1)
+
+
+def several_vat_rates(draw: Draw) -> Scenario:
+    """Every item of a supplier that sells at two VAT rates.
+
+    The quantities are drawn until rounding the VAT line by line would give another total.
+    """
+    supplier = draw.rng.choice(
+        [s for s in SUPPLIERS if len({item.vat_rate for item in ITEMS[s.id]}) > 1]
+    )
+    while True:
+        lines = some_lines(draw.rng, supplier, count=len(ITEMS[supplier.id]))
+        by_line = sum(amounts.to_cents(amounts.net([x]) * x.vat_rate / 100) for x in lines)
+        if by_line != amounts.total(lines) - amounts.net(lines):
+            return clean(draw, supplier=supplier, lines=lines)
+
+
+def two_receipts(draw: Draw) -> Scenario:
+    """An order received in two deliveries that add up to what is billed."""
+    scenario = countable(draw)
+    ordered = scenario.invoice.lines[0].quantity
+    first = Decimal(draw.rng.randint(1, int(ordered) - 1))
+    return received(scenario, draw, (first, Decimal(0)), (ordered - first, Decimal(0)))
+
+
+def two_receipts_short(draw: Draw) -> Scenario:
+    """An order received in two deliveries, still short of what is billed."""
+    scenario = countable(draw)
+    ordered = int(scenario.invoice.lines[0].quantity)
+    first = draw.rng.randint(1, ordered - 2)
+    second = draw.rng.randint(1, ordered - 1 - first)
+    return received(scenario, draw, (Decimal(first), Decimal(0)), (Decimal(second), Decimal(0)))
+
+
+def around_10000(draw: Draw, last_price: str) -> Scenario:
+    """A clean invoice whose total sits at the sign-off threshold, give or take a cent."""
+    supplier = named("Logiciels Mercier SAS")
+    lines = lines_of(
+        supplier,
+        ("Licence GPAO, poste annuel", "10", "480.00"),
+        ("Paramétrage (heure)", "20", "95.00"),
+        ("Maintenance annuelle GPAO", "1", last_price),
+    )
+    return clean(draw, supplier=supplier, lines=lines)
+
+
+def exactly_10000(draw: Draw) -> Scenario:
+    """A total of exactly €10,000.00."""
+    return around_10000(draw, "1633.33")
+
+
+def just_over_10000(draw: Draw) -> Scenario:
+    """A total of €10,000.01."""
+    return around_10000(draw, "1633.34")
+
+
+def discount_brings_under_10000(draw: Draw) -> Scenario:
+    """A total of €10,200.00 that a 2% discount brings down to €9,996.00."""
+    supplier = named("Aciers du Rhône SA")
+    lines = lines_of(
+        supplier,
+        ("Tôle acier S235 2 mm, 1000 × 2000", "100", "48.50"),
+        ("Cornière 50 × 50 × 5, 6 m", "50", "36.20"),
+        ("Fer plat 40 × 5, 6 m", "100", "18.40"),
+    )
+    issued = REFERENCE_DATE - timedelta(days=draw.rng.randint(2, DISCOUNT_DAYS - 1))
+    scenario = clean(draw, supplier=supplier, lines=lines, issued=issued)
+    deadline = issued + timedelta(days=DISCOUNT_DAYS)
+    return with_invoice(scenario, discount=Discount(Decimal(2), deadline))
+
+
+def wrong_vat_rate(draw: Draw) -> Scenario:
+    """A line the order has at a reduced VAT rate, billed at 20%."""
+    supplier = named("Café Bonnet Distribution")
+    lines = some_lines(draw.rng, supplier, count=len(ITEMS[supplier.id]))
+    scenario = clean(draw, supplier=supplier, lines=lines)
+    rank = next(rank for rank, line in enumerate(lines) if line.vat_rate != 20)
+    return with_line(scenario, rank, vat_rate=Decimal(20))
+
+
+def duplicate_number_respelled(draw: Draw) -> Scenario:
+    """An invoice already paid, sent again with its number written another way."""
+    scenario = clean(draw)
+    number = scenario.invoice.number
+    respelled = draw.rng.choice(
+        (number.replace("-", " "), number.replace("-", ""), number.lower().replace("-", "/"))
+    )
+    return with_invoice(already_paid(scenario, draw), number=respelled)
+
+
+def order_of_another_supplier(draw: Draw) -> Scenario:
+    """An invoice that cites an order placed with another supplier, received and paid."""
+    supplier, other = draw.rng.sample(SUPPLIERS, 2)
+    scenario = clean(draw, supplier=supplier)
+    cited = already_paid(clean(draw, supplier=other), draw)
+    return replace(
+        with_invoice(scenario, order_number=cited.orders[0].number),
+        orders=cited.orders,
+        receipts=cited.receipts,
+        paid=cited.paid,
+    )
+
+
+def no_order(draw: Draw) -> Scenario:
+    """An invoice that cites no purchase order, and none was placed."""
+    return replace(with_invoice(clean(draw), order_number=None), orders=(), receipts=())
+
+
+def returned_line(draw: Draw) -> Scenario:
+    """Two lines or more, the first one refused at the dock and sent back whole."""
+    supplier = draw.rng.choice(SUPPLIERS)
+    count = draw.rng.randint(2, len(ITEMS[supplier.id]))
+    scenario = clean(draw, supplier=supplier, lines=some_lines(draw.rng, supplier, count=count))
+    return received(scenario, draw, (Decimal(0), scenario.invoice.lines[0].quantity))
+
+
+def receipt_on_another_order(draw: Draw) -> Scenario:
+    """An order with no receipt, from a supplier whose earlier order was received and paid."""
+    supplier = draw.rng.choice(SUPPLIERS)
+    scenario = clean(draw, supplier=supplier)
+    earlier = scenario.invoice.issue_date - timedelta(days=draw.rng.randint(20, 40))
+    before = already_paid(clean(draw, supplier=supplier, issued=earlier), draw)
+    return replace(
+        scenario,
+        orders=(*scenario.orders, *before.orders),
+        receipts=before.receipts,
+        paid=before.paid,
+    )
+
+
+APPROVE = (
+    Case("price_within_tolerance", "approve", RULES["price"], price_within_tolerance),
+    Case("price_at_tolerance", "approve", RULES["price"], price_at_tolerance),
+    Case("discount_last_day", "approve", RULES["discount"], discount_last_day),
+    Case("discount_day_after", "approve", RULES["discount"], discount_day_after),
+    Case("due_today", "approve", RULES["match"], due_today),
+    Case("one_day_late", "approve", RULES["late"], one_day_late),
+    Case("several_vat_rates", "approve", RULES["totals"], several_vat_rates),
+    Case("overrun_at_cap", "approve", RULES["price"], overrun_at_cap),
+    *2 * (Case("two_receipts", "approve", RULES["receipt"], two_receipts),),
+    Case("exactly_10000", "approve", RULES["match"], exactly_10000),
+    Case("just_over_10000", "approve", RULES["match"], just_over_10000),
+    Case("discount_brings_under_10000", "approve", RULES["discount"], discount_brings_under_10000),
+)
+REJECT = (
+    Case("overrun_over_cap", "reject", RULES["price"], overrun_over_cap),
+    Case("price_just_over_tolerance", "reject", RULES["price"], price_just_over_tolerance),
+    Case("wrong_vat_rate", "reject", RULES["vat_rate"], wrong_vat_rate),
+    Case("duplicate_number_respelled", "reject", RULES["duplicate"], duplicate_number_respelled),
+    Case(
+        "order_of_another_supplier", "reject", RULES["order_of_supplier"], order_of_another_supplier
+    ),
+    Case("no_order", "reject", RULES["order_needed"], no_order),
+    Case(
+        "overrun_over_cap_across_lines",
+        "reject",
+        RULES["price"],
+        overrun_over_cap_across_lines,
+    ),
+)
+HOLD = (
+    *2
+    * (
+        Case(
+            "two_receipts_short", "hold", RULES["receipt"], two_receipts_short, "partial_delivery"
+        ),
+    ),
+    *2 * (Case("returned_line", "hold", RULES["returns"], returned_line, "credit_note_expected"),),
+    Case(
+        "receipt_on_another_order",
+        "hold",
+        RULES["receipt"],
+        receipt_on_another_order,
+        "missing_receipt",
+    ),
+)
+CASES = APPROVE + REJECT + HOLD

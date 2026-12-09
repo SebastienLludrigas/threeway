@@ -1,0 +1,1652 @@
+[
+  {
+    "number": "PO-24007",
+    "supplier_id": "SUP-029",
+    "date": "2026-11-13",
+    "ordered_by": "Camille Morel",
+    "lines": [
+      {
+        "description": "Certificat d'étalonnage",
+        "quantity": "7",
+        "unit_price": "45.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Étalonnage pied à coulisse",
+        "quantity": "7",
+        "unit_price": "28.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Étalonnage micromètre",
+        "quantity": "23",
+        "unit_price": "34.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Étalonnage comparateur",
+        "quantity": "55",
+        "unit_price": "31.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24012",
+    "supplier_id": "SUP-022",
+    "date": "2026-11-12",
+    "ordered_by": "Julien Fabre",
+    "lines": [
+      {
+        "description": "Gaz argon, bouteille B50",
+        "quantity": "40",
+        "unit_price": "88.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Fil de soudage MIG 1 mm, bobine 15 kg",
+        "quantity": "12",
+        "unit_price": "46.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24015",
+    "supplier_id": "SUP-027",
+    "date": "2026-11-06",
+    "ordered_by": "Julien Fabre",
+    "lines": [
+      {
+        "description": "Location benne (mois)",
+        "quantity": "6",
+        "unit_price": "95.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Traitement déchets industriels (tonne)",
+        "quantity": "7",
+        "unit_price": "165.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24025",
+    "supplier_id": "SUP-008",
+    "date": "2026-10-25",
+    "ordered_by": "Julien Fabre",
+    "lines": [
+      {
+        "description": "Rapport d'essai certifié",
+        "quantity": "18",
+        "unit_price": "60.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24030",
+    "supplier_id": "SUP-022",
+    "date": "2026-11-10",
+    "ordered_by": "Camille Morel",
+    "lines": [
+      {
+        "description": "Gaz argon, bouteille B50",
+        "quantity": "40",
+        "unit_price": "88.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Fil de soudage MIG 1 mm, bobine 15 kg",
+        "quantity": "12",
+        "unit_price": "46.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24035",
+    "supplier_id": "SUP-004",
+    "date": "2026-10-25",
+    "ordered_by": "Camille Morel",
+    "lines": [
+      {
+        "description": "Café grains arabica 1 kg",
+        "quantity": "100",
+        "unit_price": "14.90",
+        "vat_rate": "5.5"
+      },
+      {
+        "description": "Gobelets carton 20 cl, lot de 1000",
+        "quantity": "8",
+        "unit_price": "38.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Sucre bûchettes, carton de 500",
+        "quantity": "27",
+        "unit_price": "7.50",
+        "vat_rate": "5.5"
+      },
+      {
+        "description": "Entretien machine à café",
+        "quantity": "22",
+        "unit_price": "65.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Thé noir, boîte de 100 sachets",
+        "quantity": "133",
+        "unit_price": "6.80",
+        "vat_rate": "5.5"
+      }
+    ]
+  },
+  {
+    "number": "PO-24044",
+    "supplier_id": "SUP-014",
+    "date": "2026-10-30",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Plaquettes de tournage, boîte de 10",
+        "quantity": "23",
+        "unit_price": "58.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Mandrin de perçage 13 mm",
+        "quantity": "12",
+        "unit_price": "47.50",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Jeu de clés mixtes",
+        "quantity": "16",
+        "unit_price": "39.90",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24046",
+    "supplier_id": "SUP-010",
+    "date": "2026-11-01",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Tasseau sapin 40 × 40, 3 m",
+        "quantity": "222",
+        "unit_price": "4.60",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Palette de calage sur mesure",
+        "quantity": "51",
+        "unit_price": "16.90",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Panneau contreplaqué 18 mm, 2500 × 1250",
+        "quantity": "26",
+        "unit_price": "42.80",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24052",
+    "supplier_id": "SUP-029",
+    "date": "2026-10-29",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Étalonnage comparateur",
+        "quantity": "26",
+        "unit_price": "31.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24060",
+    "supplier_id": "SUP-003",
+    "date": "2026-10-31",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Licence GPAO, poste annuel",
+        "quantity": "10",
+        "unit_price": "480.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Paramétrage (heure)",
+        "quantity": "20",
+        "unit_price": "95.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Maintenance annuelle GPAO",
+        "quantity": "1",
+        "unit_price": "1633.33",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24070",
+    "supplier_id": "SUP-015",
+    "date": "2026-10-11",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Télésurveillance, abonnement mensuel",
+        "quantity": "8",
+        "unit_price": "180.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24097",
+    "supplier_id": "SUP-030",
+    "date": "2026-11-08",
+    "ordered_by": "Julien Fabre",
+    "lines": [
+      {
+        "description": "Fauteuil de bureau ergonomique",
+        "quantity": "7",
+        "unit_price": "214.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24099",
+    "supplier_id": "SUP-024",
+    "date": "2026-10-29",
+    "ordered_by": "Camille Morel",
+    "lines": [
+      {
+        "description": "Support de formation",
+        "quantity": "22",
+        "unit_price": "18.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Audit sécurité",
+        "quantity": "1",
+        "unit_price": "1250.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24112",
+    "supplier_id": "SUP-003",
+    "date": "2026-11-08",
+    "ordered_by": "Camille Morel",
+    "lines": [
+      {
+        "description": "Licence GPAO, poste annuel",
+        "quantity": "1",
+        "unit_price": "480.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24125",
+    "supplier_id": "SUP-019",
+    "date": "2026-11-11",
+    "ordered_by": "Camille Morel",
+    "lines": [
+      {
+        "description": "Déplacement technicien",
+        "quantity": "9",
+        "unit_price": "95.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Remplacement compresseur",
+        "quantity": "1",
+        "unit_price": "1980.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Entretien groupe froid",
+        "quantity": "1",
+        "unit_price": "640.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Recharge fluide frigorigène (kg)",
+        "quantity": "19",
+        "unit_price": "58.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24131",
+    "supplier_id": "SUP-030",
+    "date": "2026-11-04",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Armoire haute à rideaux",
+        "quantity": "4",
+        "unit_price": "365.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Caisson mobile 3 tiroirs",
+        "quantity": "9",
+        "unit_price": "142.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24136",
+    "supplier_id": "SUP-027",
+    "date": "2026-10-27",
+    "ordered_by": "Julien Fabre",
+    "lines": [
+      {
+        "description": "Location benne (mois)",
+        "quantity": "13",
+        "unit_price": "95.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Traitement déchets industriels (tonne)",
+        "quantity": "5",
+        "unit_price": "165.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24137",
+    "supplier_id": "SUP-013",
+    "date": "2026-10-31",
+    "ordered_by": "Camille Morel",
+    "lines": [
+      {
+        "description": "Stylos bille, boîte de 50",
+        "quantity": "22",
+        "unit_price": "11.40",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Cartouche toner noir",
+        "quantity": "21",
+        "unit_price": "72.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Papier A4 80 g, carton de 5 ramettes",
+        "quantity": "45",
+        "unit_price": "19.80",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Classeurs à levier, lot de 10",
+        "quantity": "29",
+        "unit_price": "23.50",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24140",
+    "supplier_id": "SUP-024",
+    "date": "2026-10-28",
+    "ordered_by": "Julien Fabre",
+    "lines": [
+      {
+        "description": "Audit sécurité",
+        "quantity": "1",
+        "unit_price": "1250.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Support de formation",
+        "quantity": "22",
+        "unit_price": "18.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24155",
+    "supplier_id": "SUP-023",
+    "date": "2026-11-20",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Livraison",
+        "quantity": "34",
+        "unit_price": "35.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24162",
+    "supplier_id": "SUP-020",
+    "date": "2026-11-04",
+    "ordered_by": "Julien Fabre",
+    "lines": [
+      {
+        "description": "Peinture époxy grise, pot 20 kg",
+        "quantity": "16",
+        "unit_price": "148.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Apprêt antirouille, pot 5 kg",
+        "quantity": "30",
+        "unit_price": "54.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Diluant, bidon 5 L",
+        "quantity": "40",
+        "unit_price": "22.40",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24186",
+    "supplier_id": "SUP-001",
+    "date": "2026-11-12",
+    "ordered_by": "Julien Fabre",
+    "lines": [
+      {
+        "description": "Tôle acier S235 2 mm, 1000 × 2000",
+        "quantity": "100",
+        "unit_price": "48.50",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Cornière 50 × 50 × 5, 6 m",
+        "quantity": "50",
+        "unit_price": "36.20",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Fer plat 40 × 5, 6 m",
+        "quantity": "100",
+        "unit_price": "18.40",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24196",
+    "supplier_id": "SUP-025",
+    "date": "2026-11-14",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Livraison",
+        "quantity": "33",
+        "unit_price": "48.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Azote, cadre de bouteilles",
+        "quantity": "2",
+        "unit_price": "415.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Location bouteilles (mois)",
+        "quantity": "98",
+        "unit_price": "12.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Propane, bouteille 35 kg",
+        "quantity": "4",
+        "unit_price": "82.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24226",
+    "supplier_id": "SUP-010",
+    "date": "2026-11-18",
+    "ordered_by": "Camille Morel",
+    "lines": [
+      {
+        "description": "Palette de calage sur mesure",
+        "quantity": "17",
+        "unit_price": "16.90",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Tasseau sapin 40 × 40, 3 m",
+        "quantity": "53",
+        "unit_price": "4.60",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24237",
+    "supplier_id": "SUP-014",
+    "date": "2026-11-01",
+    "ordered_by": "Julien Fabre",
+    "lines": [
+      {
+        "description": "Mandrin de perçage 13 mm",
+        "quantity": "24",
+        "unit_price": "47.50",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24249",
+    "supplier_id": "SUP-030",
+    "date": "2026-11-01",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Fauteuil de bureau ergonomique",
+        "quantity": "5",
+        "unit_price": "214.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Caisson mobile 3 tiroirs",
+        "quantity": "7",
+        "unit_price": "142.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24255",
+    "supplier_id": "SUP-003",
+    "date": "2026-11-05",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Formation utilisateur (jour)",
+        "quantity": "1",
+        "unit_price": "850.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Maintenance annuelle GPAO",
+        "quantity": "1",
+        "unit_price": "1200.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Licence GPAO, poste annuel",
+        "quantity": "2",
+        "unit_price": "480.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24268",
+    "supplier_id": "SUP-030",
+    "date": "2026-11-06",
+    "ordered_by": "Camille Morel",
+    "lines": [
+      {
+        "description": "Caisson mobile 3 tiroirs",
+        "quantity": "3",
+        "unit_price": "142.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24274",
+    "supplier_id": "SUP-013",
+    "date": "2026-10-24",
+    "ordered_by": "Julien Fabre",
+    "lines": [
+      {
+        "description": "Papier A4 80 g, carton de 5 ramettes",
+        "quantity": "85",
+        "unit_price": "19.80",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24275",
+    "supplier_id": "SUP-010",
+    "date": "2026-09-28",
+    "ordered_by": "Camille Morel",
+    "lines": [
+      {
+        "description": "Tasseau sapin 40 × 40, 3 m",
+        "quantity": "250",
+        "unit_price": "4.60",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Panneau MDF 19 mm",
+        "quantity": "21",
+        "unit_price": "31.50",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Palette de calage sur mesure",
+        "quantity": "51",
+        "unit_price": "16.90",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Panneau contreplaqué 18 mm, 2500 × 1250",
+        "quantity": "29",
+        "unit_price": "42.80",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24334",
+    "supplier_id": "SUP-001",
+    "date": "2026-11-18",
+    "ordered_by": "Julien Fabre",
+    "lines": [
+      {
+        "description": "Fer plat 40 × 5, 6 m",
+        "quantity": "18",
+        "unit_price": "18.40",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Transport et livraison",
+        "quantity": "1",
+        "unit_price": "220.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24335",
+    "supplier_id": "SUP-015",
+    "date": "2026-10-23",
+    "ordered_by": "Julien Fabre",
+    "lines": [
+      {
+        "description": "Maintenance alarme intrusion",
+        "quantity": "5",
+        "unit_price": "260.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24339",
+    "supplier_id": "SUP-024",
+    "date": "2026-10-26",
+    "ordered_by": "Julien Fabre",
+    "lines": [
+      {
+        "description": "Formation habilitation électrique (jour)",
+        "quantity": "4",
+        "unit_price": "690.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Support de formation",
+        "quantity": "88",
+        "unit_price": "18.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24347",
+    "supplier_id": "SUP-004",
+    "date": "2026-11-05",
+    "ordered_by": "Julien Fabre",
+    "lines": [
+      {
+        "description": "Sucre bûchettes, carton de 500",
+        "quantity": "73",
+        "unit_price": "7.50",
+        "vat_rate": "5.5"
+      },
+      {
+        "description": "Café grains arabica 1 kg",
+        "quantity": "79",
+        "unit_price": "14.90",
+        "vat_rate": "5.5"
+      },
+      {
+        "description": "Entretien machine à café",
+        "quantity": "3",
+        "unit_price": "65.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Thé noir, boîte de 100 sachets",
+        "quantity": "26",
+        "unit_price": "6.80",
+        "vat_rate": "5.5"
+      },
+      {
+        "description": "Gobelets carton 20 cl, lot de 1000",
+        "quantity": "6",
+        "unit_price": "38.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24353",
+    "supplier_id": "SUP-002",
+    "date": "2026-11-01",
+    "ordered_by": "Julien Fabre",
+    "lines": [
+      {
+        "description": "Ruban adhésif kraft, lot de 36",
+        "quantity": "5",
+        "unit_price": "41.50",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Palette bois 800 × 1200",
+        "quantity": "112",
+        "unit_price": "9.60",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Film étirable 23 µm, bobine",
+        "quantity": "102",
+        "unit_price": "12.40",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24356",
+    "supplier_id": "SUP-013",
+    "date": "2026-10-31",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Classeurs à levier, lot de 10",
+        "quantity": "76",
+        "unit_price": "23.50",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Papier A4 80 g, carton de 5 ramettes",
+        "quantity": "49",
+        "unit_price": "19.80",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Stylos bille, boîte de 50",
+        "quantity": "150",
+        "unit_price": "11.40",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24361",
+    "supplier_id": "SUP-008",
+    "date": "2026-10-19",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Rapport d'essai certifié",
+        "quantity": "16",
+        "unit_price": "60.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Contrôle dimensionnel, lot",
+        "quantity": "6",
+        "unit_price": "240.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Analyse métallographique",
+        "quantity": "2",
+        "unit_price": "180.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Essai de traction",
+        "quantity": "17",
+        "unit_price": "95.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24367",
+    "supplier_id": "SUP-006",
+    "date": "2026-11-15",
+    "ordered_by": "Camille Morel",
+    "lines": [
+      {
+        "description": "Pantalon de travail",
+        "quantity": "15",
+        "unit_price": "29.50",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24372",
+    "supplier_id": "SUP-005",
+    "date": "2026-11-03",
+    "ordered_by": "Julien Fabre",
+    "lines": [
+      {
+        "description": "Vis TH M8 × 40, boîte de 200",
+        "quantity": "46",
+        "unit_price": "18.60",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Chevilles nylon 8 mm, boîte de 100",
+        "quantity": "211",
+        "unit_price": "7.20",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Gants de manutention, lot de 12 paires",
+        "quantity": "11",
+        "unit_price": "21.60",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Forets HSS, coffret 19 pièces",
+        "quantity": "36",
+        "unit_price": "32.50",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24376",
+    "supplier_id": "SUP-014",
+    "date": "2026-10-30",
+    "ordered_by": "Julien Fabre",
+    "lines": [
+      {
+        "description": "Mandrin de perçage 13 mm",
+        "quantity": "21",
+        "unit_price": "47.50",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Plaquettes de tournage, boîte de 10",
+        "quantity": "12",
+        "unit_price": "58.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Jeu de clés mixtes",
+        "quantity": "12",
+        "unit_price": "39.90",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24381",
+    "supplier_id": "SUP-010",
+    "date": "2026-11-03",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Panneau MDF 19 mm",
+        "quantity": "10",
+        "unit_price": "31.50",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Palette de calage sur mesure",
+        "quantity": "98",
+        "unit_price": "16.90",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24383",
+    "supplier_id": "SUP-004",
+    "date": "2026-11-02",
+    "ordered_by": "Camille Morel",
+    "lines": [
+      {
+        "description": "Entretien machine à café",
+        "quantity": "22",
+        "unit_price": "65.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Café grains arabica 1 kg",
+        "quantity": "14",
+        "unit_price": "14.90",
+        "vat_rate": "5.5"
+      },
+      {
+        "description": "Sucre bûchettes, carton de 500",
+        "quantity": "233",
+        "unit_price": "7.50",
+        "vat_rate": "5.5"
+      },
+      {
+        "description": "Thé noir, boîte de 100 sachets",
+        "quantity": "95",
+        "unit_price": "6.80",
+        "vat_rate": "5.5"
+      },
+      {
+        "description": "Gobelets carton 20 cl, lot de 1000",
+        "quantity": "39",
+        "unit_price": "38.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24385",
+    "supplier_id": "SUP-021",
+    "date": "2026-10-26",
+    "ordered_by": "Camille Morel",
+    "lines": [
+      {
+        "description": "Location nacelle 12 m (jour)",
+        "quantity": "2",
+        "unit_price": "210.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Assurance bris de machine",
+        "quantity": "54",
+        "unit_price": "28.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24397",
+    "supplier_id": "SUP-003",
+    "date": "2026-11-18",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Paramétrage (heure)",
+        "quantity": "3",
+        "unit_price": "95.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Licence GPAO, poste annuel",
+        "quantity": "2",
+        "unit_price": "480.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24399",
+    "supplier_id": "SUP-005",
+    "date": "2026-09-24",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Cadenas laiton 50 mm",
+        "quantity": "103",
+        "unit_price": "11.90",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Gants de manutention, lot de 12 paires",
+        "quantity": "78",
+        "unit_price": "21.60",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24403",
+    "supplier_id": "SUP-017",
+    "date": "2026-11-03",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Cartes de visite, boîte de 250",
+        "quantity": "35",
+        "unit_price": "24.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24414",
+    "supplier_id": "SUP-013",
+    "date": "2026-11-07",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Papier A4 80 g, carton de 5 ramettes",
+        "quantity": "52",
+        "unit_price": "19.80",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Classeurs à levier, lot de 10",
+        "quantity": "54",
+        "unit_price": "23.50",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24419",
+    "supplier_id": "SUP-013",
+    "date": "2026-10-20",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Stylos bille, boîte de 50",
+        "quantity": "129",
+        "unit_price": "11.40",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Papier A4 80 g, carton de 5 ramettes",
+        "quantity": "55",
+        "unit_price": "19.80",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Cartouche toner noir",
+        "quantity": "20",
+        "unit_price": "72.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Classeurs à levier, lot de 10",
+        "quantity": "28",
+        "unit_price": "23.50",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24420",
+    "supplier_id": "SUP-010",
+    "date": "2026-10-22",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Panneau MDF 19 mm",
+        "quantity": "32",
+        "unit_price": "31.50",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Palette de calage sur mesure",
+        "quantity": "86",
+        "unit_price": "16.90",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Tasseau sapin 40 × 40, 3 m",
+        "quantity": "48",
+        "unit_price": "4.60",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24421",
+    "supplier_id": "SUP-005",
+    "date": "2026-11-07",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Vis TH M8 × 40, boîte de 200",
+        "quantity": "52",
+        "unit_price": "18.60",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24423",
+    "supplier_id": "SUP-013",
+    "date": "2026-11-05",
+    "ordered_by": "Julien Fabre",
+    "lines": [
+      {
+        "description": "Stylos bille, boîte de 50",
+        "quantity": "126",
+        "unit_price": "11.40",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Papier A4 80 g, carton de 5 ramettes",
+        "quantity": "55",
+        "unit_price": "19.80",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24426",
+    "supplier_id": "SUP-008",
+    "date": "2026-10-21",
+    "ordered_by": "Julien Fabre",
+    "lines": [
+      {
+        "description": "Analyse métallographique",
+        "quantity": "22",
+        "unit_price": "180.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Contrôle dimensionnel, lot",
+        "quantity": "33",
+        "unit_price": "240.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24427",
+    "supplier_id": "SUP-004",
+    "date": "2026-11-01",
+    "ordered_by": "Camille Morel",
+    "lines": [
+      {
+        "description": "Sucre bûchettes, carton de 500",
+        "quantity": "66",
+        "unit_price": "7.50",
+        "vat_rate": "5.5"
+      }
+    ]
+  },
+  {
+    "number": "PO-24434",
+    "supplier_id": "SUP-018",
+    "date": "2026-11-04",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Lubrifiant chaîne, aérosol",
+        "quantity": "27",
+        "unit_price": "7.90",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Huile de coupe soluble, bidon 20 L",
+        "quantity": "11",
+        "unit_price": "86.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24436",
+    "supplier_id": "SUP-009",
+    "date": "2026-10-30",
+    "ordered_by": "Camille Morel",
+    "lines": [
+      {
+        "description": "Main-d'œuvre électricien (heures)",
+        "quantity": "20",
+        "unit_price": "45.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Remplacement tableau électrique, atelier B",
+        "quantity": "1",
+        "unit_price": "2180.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24441",
+    "supplier_id": "SUP-006",
+    "date": "2026-10-03",
+    "ordered_by": "Camille Morel",
+    "lines": [
+      {
+        "description": "Bâche polyester 4 × 6 m",
+        "quantity": "23",
+        "unit_price": "64.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24446",
+    "supplier_id": "SUP-006",
+    "date": "2026-10-23",
+    "ordered_by": "Camille Morel",
+    "lines": [
+      {
+        "description": "Bâche polyester 4 × 6 m",
+        "quantity": "7",
+        "unit_price": "64.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Chiffons d'essuyage, carton 10 kg",
+        "quantity": "69",
+        "unit_price": "22.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24448",
+    "supplier_id": "SUP-021",
+    "date": "2026-11-14",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Location nacelle 12 m (jour)",
+        "quantity": "4",
+        "unit_price": "210.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Transport aller-retour",
+        "quantity": "5",
+        "unit_price": "180.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Location chariot élévateur (jour)",
+        "quantity": "8",
+        "unit_price": "145.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24454",
+    "supplier_id": "SUP-003",
+    "date": "2026-11-03",
+    "ordered_by": "Camille Morel",
+    "lines": [
+      {
+        "description": "Licence GPAO, poste annuel",
+        "quantity": "10",
+        "unit_price": "480.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Paramétrage (heure)",
+        "quantity": "20",
+        "unit_price": "95.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Maintenance annuelle GPAO",
+        "quantity": "1",
+        "unit_price": "1633.34",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24458",
+    "supplier_id": "SUP-004",
+    "date": "2026-11-04",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Thé noir, boîte de 100 sachets",
+        "quantity": "260",
+        "unit_price": "6.80",
+        "vat_rate": "5.5"
+      },
+      {
+        "description": "Café grains arabica 1 kg",
+        "quantity": "110",
+        "unit_price": "14.90",
+        "vat_rate": "5.5"
+      }
+    ]
+  },
+  {
+    "number": "PO-24467",
+    "supplier_id": "SUP-013",
+    "date": "2026-10-30",
+    "ordered_by": "Camille Morel",
+    "lines": [
+      {
+        "description": "Cartouche toner noir",
+        "quantity": "19",
+        "unit_price": "72.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Classeurs à levier, lot de 10",
+        "quantity": "7",
+        "unit_price": "23.50",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Stylos bille, boîte de 50",
+        "quantity": "113",
+        "unit_price": "11.40",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Papier A4 80 g, carton de 5 ramettes",
+        "quantity": "19",
+        "unit_price": "19.80",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24477",
+    "supplier_id": "SUP-006",
+    "date": "2026-11-06",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Bâche polyester 4 × 6 m",
+        "quantity": "11",
+        "unit_price": "64.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24491",
+    "supplier_id": "SUP-020",
+    "date": "2026-11-11",
+    "ordered_by": "Julien Fabre",
+    "lines": [
+      {
+        "description": "Apprêt antirouille, pot 5 kg",
+        "quantity": "33",
+        "unit_price": "54.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Peinture époxy grise, pot 20 kg",
+        "quantity": "6",
+        "unit_price": "148.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24499",
+    "supplier_id": "SUP-027",
+    "date": "2026-11-14",
+    "ordered_by": "Julien Fabre",
+    "lines": [
+      {
+        "description": "Traitement déchets industriels (tonne)",
+        "quantity": "2",
+        "unit_price": "165.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Bordereau de suivi",
+        "quantity": "49",
+        "unit_price": "14.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24502",
+    "supplier_id": "SUP-005",
+    "date": "2026-09-05",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Cadenas laiton 50 mm",
+        "quantity": "29",
+        "unit_price": "11.90",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Gants de manutention, lot de 12 paires",
+        "quantity": "76",
+        "unit_price": "21.60",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Vis TH M8 × 40, boîte de 200",
+        "quantity": "58",
+        "unit_price": "18.60",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Forets HSS, coffret 19 pièces",
+        "quantity": "12",
+        "unit_price": "32.50",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Chevilles nylon 8 mm, boîte de 100",
+        "quantity": "200",
+        "unit_price": "7.20",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24507",
+    "supplier_id": "SUP-025",
+    "date": "2026-10-26",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Location bouteilles (mois)",
+        "quantity": "24",
+        "unit_price": "12.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Propane, bouteille 35 kg",
+        "quantity": "9",
+        "unit_price": "82.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24513",
+    "supplier_id": "SUP-019",
+    "date": "2026-11-03",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Entretien groupe froid",
+        "quantity": "1",
+        "unit_price": "640.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24515",
+    "supplier_id": "SUP-003",
+    "date": "2026-10-31",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Licence GPAO, poste annuel",
+        "quantity": "4",
+        "unit_price": "480.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Maintenance annuelle GPAO",
+        "quantity": "1",
+        "unit_price": "1200.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24544",
+    "supplier_id": "SUP-012",
+    "date": "2026-11-08",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Livraison express colis",
+        "quantity": "24",
+        "unit_price": "34.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Transport palette Lyon–Marseille",
+        "quantity": "14",
+        "unit_price": "78.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24554",
+    "supplier_id": "SUP-009",
+    "date": "2026-10-28",
+    "ordered_by": "Julien Fabre",
+    "lines": [
+      {
+        "description": "Remplacement tableau électrique, atelier B",
+        "quantity": "1",
+        "unit_price": "2180.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Main-d'œuvre électricien (heures)",
+        "quantity": "6",
+        "unit_price": "45.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24558",
+    "supplier_id": "SUP-002",
+    "date": "2026-11-04",
+    "ordered_by": "Julien Fabre",
+    "lines": [
+      {
+        "description": "Ruban adhésif kraft, lot de 36",
+        "quantity": "26",
+        "unit_price": "41.50",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Carton double cannelure 600 × 400 × 400",
+        "quantity": "827",
+        "unit_price": "1.85",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Film étirable 23 µm, bobine",
+        "quantity": "43",
+        "unit_price": "12.40",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24562",
+    "supplier_id": "SUP-006",
+    "date": "2026-10-24",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Bâche polyester 4 × 6 m",
+        "quantity": "23",
+        "unit_price": "64.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24563",
+    "supplier_id": "SUP-019",
+    "date": "2026-10-19",
+    "ordered_by": "Camille Morel",
+    "lines": [
+      {
+        "description": "Entretien groupe froid",
+        "quantity": "1",
+        "unit_price": "640.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Remplacement compresseur",
+        "quantity": "1",
+        "unit_price": "1980.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24576",
+    "supplier_id": "SUP-006",
+    "date": "2026-11-03",
+    "ordered_by": "Camille Morel",
+    "lines": [
+      {
+        "description": "Bâche polyester 4 × 6 m",
+        "quantity": "11",
+        "unit_price": "64.00",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Veste de travail",
+        "quantity": "6",
+        "unit_price": "38.00",
+        "vat_rate": "20"
+      }
+    ]
+  },
+  {
+    "number": "PO-24598",
+    "supplier_id": "SUP-001",
+    "date": "2026-11-08",
+    "ordered_by": "Inès Rousseau",
+    "lines": [
+      {
+        "description": "Fer plat 40 × 5, 6 m",
+        "quantity": "70",
+        "unit_price": "18.40",
+        "vat_rate": "20"
+      },
+      {
+        "description": "Cornière 50 × 50 × 5, 6 m",
+        "quantity": "10",
+        "unit_price": "36.20",
+        "vat_rate": "20"
+      }
+    ]
+  }
+]

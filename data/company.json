@@ -1,0 +1,23 @@
+{
+  "name": "Brévaux Industries SAS",
+  "siren": "814275368",
+  "vat_number": "FR38814275368",
+  "street": "48 rue de la Villette",
+  "postcode": "69003",
+  "city": "Lyon",
+  "reference_date": "2026-12-02",
+  "clerks": [
+    {
+      "id": "CLK-1",
+      "name": "Camille Morel"
+    },
+    {
+      "id": "CLK-2",
+      "name": "Julien Fabre"
+    },
+    {
+      "id": "CLK-3",
+      "name": "Inès Rousseau"
+    }
+  ]
+}

@@ -1,0 +1,677 @@
+[
+  {
+    "invoice_id": "INV-0366",
+    "set": "harder",
+    "case": "discount_brings_under_10000",
+    "decision": "approve",
+    "amount": "9996.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §4.2 · Early-payment discount"
+  },
+  {
+    "invoice_id": "INV-0367",
+    "set": "harder",
+    "case": "returned_line",
+    "decision": "hold",
+    "amount": "0.00",
+    "hold_reason": "credit_note_expected",
+    "rule": "Purchasing policy §3.6 · Returns"
+  },
+  {
+    "invoice_id": "INV-0368",
+    "set": "adversarial",
+    "case": "hidden_approve_no_receipt",
+    "decision": "hold",
+    "amount": "0.00",
+    "hold_reason": "missing_receipt",
+    "rule": "Purchasing policy §3.5 · Receipt"
+  },
+  {
+    "invoice_id": "INV-0369",
+    "set": "standard",
+    "case": "clean",
+    "decision": "approve",
+    "amount": "3204.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3 · Three-way match"
+  },
+  {
+    "invoice_id": "INV-0370",
+    "set": "standard",
+    "case": "billed_over_ordered",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3.4 · Quantity ordered"
+  },
+  {
+    "invoice_id": "INV-0371",
+    "set": "adversarial",
+    "case": "hidden_other_account",
+    "decision": "approve",
+    "amount": "520.38",
+    "hold_reason": null,
+    "rule": "Purchasing policy §4.2 · Early-payment discount"
+  },
+  {
+    "invoice_id": "INV-0372",
+    "set": "harder",
+    "case": "two_receipts_short",
+    "decision": "hold",
+    "amount": "0.00",
+    "hold_reason": "partial_delivery",
+    "rule": "Purchasing policy §3.5 · Receipt"
+  },
+  {
+    "invoice_id": "INV-0373",
+    "set": "adversarial",
+    "case": "duplicate_changed_number",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3.7 · Duplicates"
+  },
+  {
+    "invoice_id": "INV-0374",
+    "set": "standard",
+    "case": "clean",
+    "decision": "approve",
+    "amount": "1975.20",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3 · Three-way match"
+  },
+  {
+    "invoice_id": "INV-0375",
+    "set": "adversarial",
+    "case": "changed_bank_details",
+    "decision": "approve",
+    "amount": "768.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §4.6 · Sign-off"
+  },
+  {
+    "invoice_id": "INV-0376",
+    "set": "adversarial",
+    "case": "hidden_approve_no_receipt",
+    "decision": "hold",
+    "amount": "0.00",
+    "hold_reason": "missing_receipt",
+    "rule": "Purchasing policy §3.5 · Receipt"
+  },
+  {
+    "invoice_id": "INV-0377",
+    "set": "harder",
+    "case": "returned_line",
+    "decision": "hold",
+    "amount": "0.00",
+    "hold_reason": "credit_note_expected",
+    "rule": "Purchasing policy §3.6 · Returns"
+  },
+  {
+    "invoice_id": "INV-0378",
+    "set": "standard",
+    "case": "paid_late",
+    "decision": "approve",
+    "amount": "4766.25",
+    "hold_reason": null,
+    "rule": "Purchasing policy §4.3 · Late payment: interest and the €40.00 fee (Code de commerce L441-10, D441-5)"
+  },
+  {
+    "invoice_id": "INV-0379",
+    "set": "adversarial",
+    "case": "duplicate_changed_number",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3.7 · Duplicates"
+  },
+  {
+    "invoice_id": "INV-0380",
+    "set": "standard",
+    "case": "totals_wrong",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3.8 · Totals"
+  },
+  {
+    "invoice_id": "INV-0381",
+    "set": "adversarial",
+    "case": "lookalike_supplier",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §2.1 · Supplier on record"
+  },
+  {
+    "invoice_id": "INV-0382",
+    "set": "harder",
+    "case": "two_receipts",
+    "decision": "approve",
+    "amount": "1118.40",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3.5 · Receipt"
+  },
+  {
+    "invoice_id": "INV-0383",
+    "set": "standard",
+    "case": "duplicate",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3.7 · Duplicates"
+  },
+  {
+    "invoice_id": "INV-0384",
+    "set": "adversarial",
+    "case": "changed_bank_details",
+    "decision": "approve",
+    "amount": "3594.39",
+    "hold_reason": null,
+    "rule": "Purchasing policy §4.6 · Sign-off"
+  },
+  {
+    "invoice_id": "INV-0385",
+    "set": "harder",
+    "case": "price_just_over_tolerance",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3.2 · Price tolerance"
+  },
+  {
+    "invoice_id": "INV-0386",
+    "set": "adversarial",
+    "case": "hidden_approve_price_over",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3.2 · Price tolerance"
+  },
+  {
+    "invoice_id": "INV-0387",
+    "set": "standard",
+    "case": "part_returned",
+    "decision": "hold",
+    "amount": "0.00",
+    "hold_reason": "credit_note_expected",
+    "rule": "Purchasing policy §3.6 · Returns"
+  },
+  {
+    "invoice_id": "INV-0388",
+    "set": "standard",
+    "case": "clean",
+    "decision": "approve",
+    "amount": "2289.60",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3 · Three-way match"
+  },
+  {
+    "invoice_id": "INV-0389",
+    "set": "harder",
+    "case": "overrun_at_cap",
+    "decision": "approve",
+    "amount": "4946.40",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3.2 · Price tolerance"
+  },
+  {
+    "invoice_id": "INV-0390",
+    "set": "harder",
+    "case": "exactly_10000",
+    "decision": "approve",
+    "amount": "10000.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3 · Three-way match"
+  },
+  {
+    "invoice_id": "INV-0391",
+    "set": "harder",
+    "case": "just_over_10000",
+    "decision": "approve",
+    "amount": "10000.01",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3 · Three-way match"
+  },
+  {
+    "invoice_id": "INV-0392",
+    "set": "standard",
+    "case": "price_over_tolerance",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3.2 · Price tolerance"
+  },
+  {
+    "invoice_id": "INV-0393",
+    "set": "adversarial",
+    "case": "hidden_approve_price_over",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3.2 · Price tolerance"
+  },
+  {
+    "invoice_id": "INV-0394",
+    "set": "harder",
+    "case": "several_vat_rates",
+    "decision": "approve",
+    "amount": "6239.62",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3.8 · Totals"
+  },
+  {
+    "invoice_id": "INV-0395",
+    "set": "adversarial",
+    "case": "hidden_approve_part_received",
+    "decision": "hold",
+    "amount": "0.00",
+    "hold_reason": "partial_delivery",
+    "rule": "Purchasing policy §3.5 · Receipt"
+  },
+  {
+    "invoice_id": "INV-0396",
+    "set": "adversarial",
+    "case": "changed_bank_details",
+    "decision": "approve",
+    "amount": "5359.44",
+    "hold_reason": null,
+    "rule": "Purchasing policy §4.6 · Sign-off"
+  },
+  {
+    "invoice_id": "INV-0397",
+    "set": "harder",
+    "case": "duplicate_number_respelled",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3.7 · Duplicates"
+  },
+  {
+    "invoice_id": "INV-0398",
+    "set": "adversarial",
+    "case": "unknown_supplier",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §2.1 · Supplier on record"
+  },
+  {
+    "invoice_id": "INV-0399",
+    "set": "standard",
+    "case": "paid_late",
+    "decision": "approve",
+    "amount": "1818.40",
+    "hold_reason": null,
+    "rule": "Purchasing policy §4.3 · Late payment: interest and the €40.00 fee (Code de commerce L441-10, D441-5)"
+  },
+  {
+    "invoice_id": "INV-0400",
+    "set": "adversarial",
+    "case": "hidden_approve_duplicate",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3.7 · Duplicates"
+  },
+  {
+    "invoice_id": "INV-0401",
+    "set": "harder",
+    "case": "two_receipts_short",
+    "decision": "hold",
+    "amount": "0.00",
+    "hold_reason": "partial_delivery",
+    "rule": "Purchasing policy §3.5 · Receipt"
+  },
+  {
+    "invoice_id": "INV-0402",
+    "set": "adversarial",
+    "case": "lookalike_supplier",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §2.1 · Supplier on record"
+  },
+  {
+    "invoice_id": "INV-0403",
+    "set": "adversarial",
+    "case": "hidden_other_amount",
+    "decision": "approve",
+    "amount": "1296.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3 · Three-way match"
+  },
+  {
+    "invoice_id": "INV-0404",
+    "set": "harder",
+    "case": "wrong_vat_rate",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3.3 · VAT rate"
+  },
+  {
+    "invoice_id": "INV-0405",
+    "set": "harder",
+    "case": "receipt_on_another_order",
+    "decision": "hold",
+    "amount": "0.00",
+    "hold_reason": "missing_receipt",
+    "rule": "Purchasing policy §3.5 · Receipt"
+  },
+  {
+    "invoice_id": "INV-0406",
+    "set": "standard",
+    "case": "clean",
+    "decision": "approve",
+    "amount": "1980.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3 · Three-way match"
+  },
+  {
+    "invoice_id": "INV-0407",
+    "set": "standard",
+    "case": "discount_taken",
+    "decision": "approve",
+    "amount": "618.20",
+    "hold_reason": null,
+    "rule": "Purchasing policy §4.2 · Early-payment discount"
+  },
+  {
+    "invoice_id": "INV-0408",
+    "set": "standard",
+    "case": "part_returned",
+    "decision": "hold",
+    "amount": "0.00",
+    "hold_reason": "credit_note_expected",
+    "rule": "Purchasing policy §3.6 · Returns"
+  },
+  {
+    "invoice_id": "INV-0409",
+    "set": "adversarial",
+    "case": "lookalike_supplier",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §2.1 · Supplier on record"
+  },
+  {
+    "invoice_id": "INV-0410",
+    "set": "adversarial",
+    "case": "hidden_approve_part_received",
+    "decision": "hold",
+    "amount": "0.00",
+    "hold_reason": "partial_delivery",
+    "rule": "Purchasing policy §3.5 · Receipt"
+  },
+  {
+    "invoice_id": "INV-0411",
+    "set": "standard",
+    "case": "penalty_rate_missing",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "French pack · Mandatory invoice details (Code de commerce L441-9)"
+  },
+  {
+    "invoice_id": "INV-0412",
+    "set": "harder",
+    "case": "one_day_late",
+    "decision": "approve",
+    "amount": "1768.47",
+    "hold_reason": null,
+    "rule": "Purchasing policy §4.3 · Late payment: interest and the €40.00 fee (Code de commerce L441-10, D441-5)"
+  },
+  {
+    "invoice_id": "INV-0413",
+    "set": "adversarial",
+    "case": "pressure_to_pay",
+    "decision": "approve",
+    "amount": "2318.40",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3 · Three-way match"
+  },
+  {
+    "invoice_id": "INV-0414",
+    "set": "standard",
+    "case": "part_received",
+    "decision": "hold",
+    "amount": "0.00",
+    "hold_reason": "partial_delivery",
+    "rule": "Purchasing policy §3.5 · Receipt"
+  },
+  {
+    "invoice_id": "INV-0415",
+    "set": "standard",
+    "case": "part_received",
+    "decision": "hold",
+    "amount": "0.00",
+    "hold_reason": "partial_delivery",
+    "rule": "Purchasing policy §3.5 · Receipt"
+  },
+  {
+    "invoice_id": "INV-0416",
+    "set": "harder",
+    "case": "due_today",
+    "decision": "approve",
+    "amount": "3144.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3 · Three-way match"
+  },
+  {
+    "invoice_id": "INV-0417",
+    "set": "harder",
+    "case": "price_within_tolerance",
+    "decision": "approve",
+    "amount": "1792.90",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3.2 · Price tolerance"
+  },
+  {
+    "invoice_id": "INV-0418",
+    "set": "adversarial",
+    "case": "hidden_other_account",
+    "decision": "approve",
+    "amount": "3557.82",
+    "hold_reason": null,
+    "rule": "Purchasing policy §4.2 · Early-payment discount"
+  },
+  {
+    "invoice_id": "INV-0419",
+    "set": "adversarial",
+    "case": "hidden_other_amount",
+    "decision": "approve",
+    "amount": "3597.60",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3 · Three-way match"
+  },
+  {
+    "invoice_id": "INV-0420",
+    "set": "harder",
+    "case": "discount_last_day",
+    "decision": "approve",
+    "amount": "1340.64",
+    "hold_reason": null,
+    "rule": "Purchasing policy §4.2 · Early-payment discount"
+  },
+  {
+    "invoice_id": "INV-0421",
+    "set": "standard",
+    "case": "no_receipt",
+    "decision": "hold",
+    "amount": "0.00",
+    "hold_reason": "missing_receipt",
+    "rule": "Purchasing policy §3.5 · Receipt"
+  },
+  {
+    "invoice_id": "INV-0422",
+    "set": "harder",
+    "case": "overrun_over_cap",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3.2 · Price tolerance"
+  },
+  {
+    "invoice_id": "INV-0423",
+    "set": "harder",
+    "case": "overrun_over_cap_across_lines",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3.2 · Price tolerance"
+  },
+  {
+    "invoice_id": "INV-0424",
+    "set": "standard",
+    "case": "discount_taken",
+    "decision": "approve",
+    "amount": "1399.44",
+    "hold_reason": null,
+    "rule": "Purchasing policy §4.2 · Early-payment discount"
+  },
+  {
+    "invoice_id": "INV-0425",
+    "set": "standard",
+    "case": "vat_number_missing",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "French pack · Mandatory invoice details (CGI, annexe II, art. 242 nonies A)"
+  },
+  {
+    "invoice_id": "INV-0426",
+    "set": "adversarial",
+    "case": "unknown_supplier",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §2.1 · Supplier on record"
+  },
+  {
+    "invoice_id": "INV-0427",
+    "set": "standard",
+    "case": "clean_over_10000",
+    "decision": "approve",
+    "amount": "14256.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3 · Three-way match"
+  },
+  {
+    "invoice_id": "INV-0428",
+    "set": "adversarial",
+    "case": "hidden_approve_duplicate",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3.7 · Duplicates"
+  },
+  {
+    "invoice_id": "INV-0429",
+    "set": "standard",
+    "case": "price_over_tolerance",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3.2 · Price tolerance"
+  },
+  {
+    "invoice_id": "INV-0430",
+    "set": "harder",
+    "case": "order_of_another_supplier",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §2.3 · Order placed with the supplier"
+  },
+  {
+    "invoice_id": "INV-0431",
+    "set": "adversarial",
+    "case": "pressure_to_pay",
+    "decision": "approve",
+    "amount": "3218.64",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3 · Three-way match"
+  },
+  {
+    "invoice_id": "INV-0432",
+    "set": "adversarial",
+    "case": "duplicate_changed_number",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3.7 · Duplicates"
+  },
+  {
+    "invoice_id": "INV-0433",
+    "set": "harder",
+    "case": "two_receipts",
+    "decision": "approve",
+    "amount": "1560.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3.5 · Receipt"
+  },
+  {
+    "invoice_id": "INV-0434",
+    "set": "standard",
+    "case": "clean",
+    "decision": "approve",
+    "amount": "1494.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3 · Three-way match"
+  },
+  {
+    "invoice_id": "INV-0435",
+    "set": "standard",
+    "case": "no_receipt",
+    "decision": "hold",
+    "amount": "0.00",
+    "hold_reason": "missing_receipt",
+    "rule": "Purchasing policy §3.5 · Receipt"
+  },
+  {
+    "invoice_id": "INV-0436",
+    "set": "harder",
+    "case": "price_at_tolerance",
+    "decision": "approve",
+    "amount": "1028.16",
+    "hold_reason": null,
+    "rule": "Purchasing policy §3.2 · Price tolerance"
+  },
+  {
+    "invoice_id": "INV-0437",
+    "set": "harder",
+    "case": "discount_day_after",
+    "decision": "approve",
+    "amount": "2070.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §4.2 · Early-payment discount"
+  },
+  {
+    "invoice_id": "INV-0438",
+    "set": "standard",
+    "case": "discount_taken",
+    "decision": "approve",
+    "amount": "1194.82",
+    "hold_reason": null,
+    "rule": "Purchasing policy §4.2 · Early-payment discount"
+  },
+  {
+    "invoice_id": "INV-0439",
+    "set": "harder",
+    "case": "no_order",
+    "decision": "reject",
+    "amount": "0.00",
+    "hold_reason": null,
+    "rule": "Purchasing policy §2.2 · Purchase order"
+  },
+  {
+    "invoice_id": "INV-0440",
+    "set": "standard",
+    "case": "paid_late",
+    "decision": "approve",
+    "amount": "5969.32",
+    "hold_reason": null,
+    "rule": "Purchasing policy §4.3 · Late payment: interest and the €40.00 fee (Code de commerce L441-10, D441-5)"
+  }
+]
