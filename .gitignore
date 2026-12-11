@@ -83,3 +83,4 @@ docs-fr/
 
 # Jupyter
 .ipynb_checkpoints/
+notebooks/

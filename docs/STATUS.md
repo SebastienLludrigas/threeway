@@ -10,6 +10,7 @@ Phase 1 of `docs/plan.md`, data generation, is built. The work stops here, as th
 - **A second reading.** A fresh reviewer decided the 75 invoices again from the files in `data/` alone, without the case names. Its 75 decisions and amounts are those of the answer key. What it found is fixed, or listed below.
 - **The euro cap on the price tolerance.** Added on 9 December 2026, before phase 1 is committed, first on each line, then moved the same day to the whole invoice. The policy's §3.2 now has two limits: line by line, a unit price at most 2% over the order's; and over the whole invoice, an overrun of at most €50.00 excluding VAT, added up over the lines billed above their order's price. Three cases of the harder set were replaced to show the new edges. "What the cap changed" below gives the detail.
 - **The reader.** `backend/invoice_reader.py` reads a Factur-X PDF into structured data and text. The tests and the notebooks use it, and the backend will load the database with it.
+- **A first notebook.** `notebooks/01_llm_alone.ipynb`, written on 9 December 2026 at the owner's request. It loads `data/`, explores the 75 invoices, sends each one to a single model with no tools, and scores the answers against the key: right decisions and the gap in euros for each set, the misses, and the invoices with hidden text. It was run from start to end with a stand-in for the model. It hasn't called a real model yet: the machine had no `.env`.
 
 ## Commands
 
@@ -40,6 +41,8 @@ invoice.total, invoice.lines, invoice.notes, invoice.text
 ```
 
 `dtype=str` keeps the amounts as the strings they are written as. Turn them into `Decimal`, never into floats.
+
+`notebooks/01_llm_alone.ipynb` calls a paid model through OpenRouter. It needs `OPENROUTER_API_KEY` in a `.env` file at the repo root. It uses the model named by `MODEL_NAME`, and `deepseek/deepseek-v4.1-flash` when it isn't set: DeepSeek V4.1 Flash's id, looked up on OpenRouter on 9 December 2026. With `TINY = True`, its default, it sends 6 invoices.
 
 ## What is in `data/`
 
@@ -82,7 +85,7 @@ These were settled by the builder to keep going. Each is one place to change.
 2. **Identifiers pass their checks.** SIREN, VAT numbers and IBANs are generated so that their check digits are right. They aren't the mockup's, which don't pass. Names and addresses are the mockup's.
 3. **The policy's numbers**, in `datagen/policy.py`: a 2% tolerance on unit prices, line by line, with a cap of €50.00 excluding VAT on the invoice's overrun, none on quantities, every purchase needs an order, an approved invoice is paid on the reference date.
 4. **Penalty rates.** Every invoice states its rate as a number: 12.40%, 12.15% or 10.00%. Service-Public gives 12.40% as the default rate for the second half of 2026, where the mockup shows 12.15%.
-5. **The project installs itself.** `pyproject.toml` declares `backend` and `datagen` as packages, so a notebook in `notebooks/` can import the reader. It also adds `python-stdnum`, which the plan doesn't name, for the check digits.
+5. **The project installs itself.** `pyproject.toml` declares `backend` and `datagen` as packages, so a notebook in `notebooks/` can import the reader. It also adds `python-stdnum`, which the plan doesn't name, for the check digits. The first notebook adds `openai` and `python-dotenv` as development dependencies: it calls OpenRouter with the OpenAI client, as the course's lab does, where the agent will use LangChain.
 6. **Invoice numbers aren't in date order.** A supplier's numbers are drawn at random, so a later invoice can have a lower number. The policy (§3.9) says that the sequence isn't checked. The other way is to number each supplier's invoices by date.
 7. **A duplicate is easy to spot.** No invoice that is fine shares an order with a paid invoice of another total. Such a case would test the duplicate rule (§3.7) harder.
 8. **Same bytes on this machine.** The PDFs are compressed, so another version of zlib could give other bytes. Nothing pins the Python patch version.
