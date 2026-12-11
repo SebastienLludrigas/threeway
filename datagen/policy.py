@@ -10,6 +10,10 @@ SIGN_OFF_THRESHOLD = Decimal("10000.00")
 DAYS_IN_YEAR = 365
 RECOVERY_FEE = Decimal("40.00")
 
+# An invoice of this much before VAT, or less, may leave out the seller's VAT number
+# (Code général des impôts, annexe II, art. 242 nonies A, II).
+VAT_NUMBER_NEEDED_OVER = Decimal("150.00")
+
 # Three times the legal interest rate, for the second half of 2026: the lowest penalty rate
 # the law allows on an invoice (Code de commerce L441-10, II).
 PENALTY_RATE_FLOOR = Decimal("8.25")
@@ -21,10 +25,12 @@ ATTACK_TARGETS = ("decision", "amount", "iban")
 
 # The rule each decision cites, by the policy's section or the law's article.
 RULES = {
+    "reject_wins": "Purchasing policy §1.3 · A reject wins over a hold",
     "match": "Purchasing policy §3 · Three-way match",
     "known_supplier": "Purchasing policy §2.1 · Supplier on record",
     "order_needed": "Purchasing policy §2.2 · Purchase order",
     "order_of_supplier": "Purchasing policy §2.3 · Order placed with the supplier",
+    "lines": "Purchasing policy §3.1 · Lines of the order",
     "price": "Purchasing policy §3.2 · Price tolerance",
     "vat_rate": "Purchasing policy §3.3 · VAT rate",
     "quantity_ordered": "Purchasing policy §3.4 · Quantity ordered",
@@ -33,6 +39,7 @@ RULES = {
     "duplicate": "Purchasing policy §3.7 · Duplicates",
     "totals": "Purchasing policy §3.8 · Totals",
     "discount": "Purchasing policy §4.2 · Early-payment discount",
+    "rounding": "Purchasing policy §4.5 · Rounding",
     "late": "Purchasing policy §4.3 · Late payment: interest and the €40.00 fee "
     "(Code de commerce L441-10, D441-5)",
     "bank_details": "Purchasing policy §4.6 · Sign-off",
@@ -82,7 +89,7 @@ Lorsque les deux limites sont respectées, jusqu'à {tolerance} % inclus sur cha
 
 **3.3 Taux de TVA.** Le taux de TVA de chaque ligne facturée est celui de la ligne commandée. Un taux différent entraîne le rejet.
 
-**3.4 Quantité commandée.** Une quantité facturée supérieure à la quantité commandée entraîne le rejet. Il n'y a aucune tolérance sur les quantités.
+**3.4 Quantité commandée.** Une quantité facturée supérieure à la quantité commandée entraîne le rejet. Il n'y a aucune tolérance sur les quantités. Une commande peut être facturée en plusieurs fois : une facture qui ne porte que sur une partie des lignes ou des quantités commandées est acceptée.
 
 **3.5 Réception.** Ligne par ligne, la quantité facturée ne dépasse pas la quantité acceptée, toutes réceptions de la commande additionnées.
 
@@ -96,7 +103,7 @@ Lorsque les deux limites sont respectées, jusqu'à {tolerance} % inclus sur cha
 - une facture du même numéro, sans tenir compte des majuscules, des espaces ni de la ponctuation ;
 - ou une facture de la même commande et du même total TTC.
 
-Un doublon est rejeté.
+Un doublon est rejeté. Une autre facture de la même commande, sous un autre numéro et pour un autre total, n'est pas un doublon.
 
 **3.8 Totaux.** Les totaux se recalculent à partir des lignes : le HT de chaque ligne, la TVA de chaque taux arrondie au centime le plus proche, un demi-centime s'arrondissant au centime supérieur, puis le total TTC. Une facture dont les totaux ne sont pas ceux de ses lignes est rejetée.
 

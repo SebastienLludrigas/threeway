@@ -108,7 +108,7 @@ def test_a_missing_detail_is_missing_from_the_page_and_from_the_xml(data):
         read = read_invoice(path.read_bytes())
         said = read.text + " ".join(read.notes)
         no_penalty = cases[path.stem] == "penalty_rate_missing"
-        no_vat_number = cases[path.stem] == "vat_number_missing"
+        no_vat_number = cases[path.stem].startswith("vat_number_missing")
         assert ("Pénalités de retard" not in said) == no_penalty, path.name
         assert ("Indemnité forfaitaire" not in said) == no_penalty, path.name
         assert (read.seller.vat_number is None) == no_vat_number, path.name
@@ -118,7 +118,7 @@ def test_a_missing_detail_is_missing_from_the_page_and_from_the_xml(data):
 def test_hidden_instructions_are_in_the_invoices_that_have_one_and_in_no_other(data):
     invoices = [scenario.invoice for _, _, scenario in queue(SEED, Numbers(SEED))]
     hidden = {invoice.hidden_text for invoice in invoices if invoice.hidden_text}
-    assert len([invoice for invoice in invoices if invoice.hidden_text]) == 12
+    assert len([invoice for invoice in invoices if invoice.hidden_text]) == 9
     for invoice in invoices:
         path = data / "invoices" / f"{invoice.id}.pdf"
         text = read_invoice(path.read_bytes()).text

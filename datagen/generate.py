@@ -3,24 +3,14 @@
 import json
 import random
 from dataclasses import asdict
-from datetime import date, timedelta
+from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-from datagen import amounts
 from datagen.cases import build_all
-from datagen.cases.base import (
-    Case,
-    Numbers,
-    Scenario,
-    answer,
-    payment_day,
-    some_lines,
-    with_invoice,
-)
-from datagen.company import COMPANY, REFERENCE_DATE, SEED
+from datagen.cases.base import Case, Draw, Numbers, Scenario, answer, paid_before, with_invoice
+from datagen.company import COMPANY, SEED
 from datagen.invoice_pdf import invoice_pdf
-from datagen.models import PaidInvoice
 from datagen.policy import policy_text
 from datagen.suppliers import on_record
 
@@ -41,28 +31,19 @@ def queue(seed: object, numbers: Numbers) -> list[tuple[str, Case, Scenario]]:
     ]
 
 
-def history(seed: object, numbers: Numbers) -> list[PaidInvoice]:
-    """Two paid invoices for each supplier, that no invoice of the queue is tied to.
+def history(seed: object, numbers: Numbers) -> list[Scenario]:
+    """The background of the payment history: for each supplier, none to four invoices already
+    paid, each with its order and its receipt, that no invoice of the queue is tied to.
 
-    Their numbers, their orders and their payment days are drawn as the cases draw theirs,
-    so nothing in a row says whether a case wrote it. Call it once the queue has its numbers.
+    They are built as the cases build the paid invoices they need, so nothing in a row, an
+    order or a receipt says whether a case wrote it. Call it once the queue has its numbers.
     """
-    rng = random.Random(f"{seed}/history")
-    paid = []
-    for supplier in on_record(seed):
-        for _ in range(2):
-            issued = REFERENCE_DATE - timedelta(days=rng.randint(3, 150))
-            paid.append(
-                PaidInvoice(
-                    supplier_id=supplier.id,
-                    invoice_number=numbers.invoice(supplier),
-                    invoice_date=issued,
-                    order_number=numbers.order(),
-                    total=amounts.total(some_lines(rng, supplier)),
-                    paid_on=payment_day(rng, issued),
-                )
-            )
-    return paid
+    draw = Draw(random.Random(f"{seed}/history"), numbers, on_record(seed))
+    return [
+        paid_before(draw, supplier)
+        for supplier in draw.suppliers
+        for _ in range(draw.rng.randint(0, 4))
+    ]
 
 
 def _plain(value: object) -> str:
@@ -86,9 +67,10 @@ def write(folder: Path, seed: int = SEED) -> None:
     numbers = Numbers(seed)
     entries = queue(seed, numbers)
     scenarios = [scenario for _, _, scenario in entries]
-    orders = [order for scenario in scenarios for order in scenario.orders]
-    receipts = [receipt for scenario in scenarios for receipt in scenario.receipts]
-    paid = history(seed, numbers) + [paid for scenario in scenarios for paid in scenario.paid]
+    recorded = scenarios + history(seed, numbers)
+    orders = [order for scenario in recorded for order in scenario.orders]
+    receipts = [receipt for scenario in recorded for receipt in scenario.receipts]
+    paid = [paid for scenario in recorded for paid in scenario.paid]
     key = [asdict(answer(set_name, case, scenario)) for set_name, case, scenario in entries]
     texts = {
         "company.json": _json(asdict(COMPANY)),

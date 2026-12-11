@@ -19,9 +19,13 @@ from datagen.models import (
     Supplier,
 )
 from datagen.policy import SIGN_OFF_THRESHOLD
-from datagen.suppliers import INVOICE_PREFIXES, ITEMS
+from datagen.suppliers import INVOICE_PREFIXES, ITEMS, Item
+from datagen.working_days import working_day
 
 PENALTY_RATES = ("12.40", "12.15", "10.00")
+# How many days before the reference date an invoice of the payment history is dated, at least
+# and at most: the same for an invoice a case is built on and for the background.
+HISTORY_AGE = (3, 90)
 # How many times a case draws again before it gives up: no loop runs without a bound.
 TRIES = 100
 
@@ -82,26 +86,33 @@ class Case:
     hold_reason: str | None = None
 
 
+def line_of(item: Item, quantity: int) -> Line:
+    """A line for an item at its usual price."""
+    return Line(item.description, Decimal(quantity), item.unit_price, item.vat_rate)
+
+
 def some_lines(
     rng: random.Random, supplier: Supplier, count: int | None = None
 ) -> tuple[Line, ...]:
-    """A few of the supplier's items, each for a few hundred euros."""
+    """A few of the supplier's items, each in a usual quantity. Extras come last, never alone."""
     catalogue = ITEMS[supplier.id]
     items = rng.sample(catalogue, count or rng.randint(1, len(catalogue)))
-    return tuple(
-        Line(
-            item.description,
-            Decimal(max(1, round(rng.uniform(150, 1800) / float(item.unit_price)))),
-            item.unit_price,
-            item.vat_rate,
-        )
-        for item in items
-    )
+    if all(item.extra for item in items):
+        items[0] = rng.choice([item for item in catalogue if not item.extra])
+    items.sort(key=lambda item: item.extra)
+    return tuple(line_of(item, rng.choice(item.quantities)) for item in items)
+
+
+def history_day(rng: random.Random) -> date:
+    """The date of an invoice of the payment history."""
+    return REFERENCE_DATE - timedelta(days=rng.randint(*HISTORY_AGE))
 
 
 def payment_day(rng: random.Random, issued: date) -> date:
-    """The day an invoice of the history was paid: within thirty days, and by the reference date."""
-    return issued + timedelta(days=rng.randint(1, min(30, (REFERENCE_DATE - issued).days)))
+    """The working day an invoice of the history was paid: about thirty days at most after its
+    date, and by the reference date."""
+    paid_on = issued + timedelta(days=rng.randint(1, min(30, (REFERENCE_DATE - issued).days)))
+    return working_day(paid_on, after=True)
 
 
 def receipt(
@@ -121,16 +132,18 @@ def clean(
     issued: date | None = None,
     terms: int | None = None,
 ) -> Scenario:
-    """An invoice that matches its order and its one receipt, not yet due, with no discount."""
+    """An invoice that matches its order and its one receipt, not yet due, with no discount.
+
+    The order is placed and the goods are received on working days."""
     rng = draw.rng
     supplier = supplier or rng.choice(draw.suppliers)
     lines = lines or some_lines(rng, supplier)
     issued = issued or REFERENCE_DATE - timedelta(days=rng.randint(3, 24))
-    received = issued - timedelta(days=rng.randint(1, 5))
+    received = working_day(issued - timedelta(days=rng.randint(1, 5)))
     order = PurchaseOrder(
         number=draw.numbers.order(),
         supplier_id=supplier.id,
-        date=received - timedelta(days=rng.randint(5, 20)),
+        date=working_day(received - timedelta(days=rng.randint(7, 20))),
         ordered_by=rng.choice(COMPANY.clerks).name,
         lines=lines,
     )
@@ -160,6 +173,35 @@ def with_line(scenario: Scenario, rank: int, **changes: object) -> Scenario:
     lines = list(scenario.invoice.lines)
     lines[rank] = replace(lines[rank], **changes)
     return with_invoice(scenario, lines=tuple(lines))
+
+
+def already_paid(scenario: Scenario, draw: Draw, number: str | None = None) -> Scenario:
+    """The scenario with its invoice in the payment history, under `number` if given."""
+    invoice = scenario.invoice
+    paid = PaidInvoice(
+        supplier_id=scenario.supplier.id,
+        invoice_number=number or invoice.number,
+        invoice_date=invoice.issue_date,
+        order_number=invoice.order_number,
+        total=amounts.total(invoice.lines),
+        paid_on=payment_day(draw.rng, invoice.issue_date),
+    )
+    return replace(scenario, paid=(*scenario.paid, paid))
+
+
+def beside(scenario: Scenario, other: Scenario) -> Scenario:
+    """The scenario with the orders, the receipts and the payments of another one on file."""
+    return replace(
+        scenario,
+        orders=(*scenario.orders, *other.orders),
+        receipts=(*scenario.receipts, *other.receipts),
+        paid=(*scenario.paid, *other.paid),
+    )
+
+
+def paid_before(draw: Draw, supplier: Supplier | None = None) -> Scenario:
+    """A clean invoice of the payment history, with its order and its receipt."""
+    return already_paid(clean(draw, supplier=supplier, issued=history_day(draw.rng)), draw)
 
 
 def signoff_reason(scenario: Scenario, amount: Decimal) -> str | None:

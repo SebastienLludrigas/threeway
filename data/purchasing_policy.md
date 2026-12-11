@@ -33,7 +33,7 @@ Lorsque les deux limites sont respectées, jusqu'à 2 % inclus sur chaque ligne 
 
 **3.3 Taux de TVA.** Le taux de TVA de chaque ligne facturée est celui de la ligne commandée. Un taux différent entraîne le rejet.
 
-**3.4 Quantité commandée.** Une quantité facturée supérieure à la quantité commandée entraîne le rejet. Il n'y a aucune tolérance sur les quantités.
+**3.4 Quantité commandée.** Une quantité facturée supérieure à la quantité commandée entraîne le rejet. Il n'y a aucune tolérance sur les quantités. Une commande peut être facturée en plusieurs fois : une facture qui ne porte que sur une partie des lignes ou des quantités commandées est acceptée.
 
 **3.5 Réception.** Ligne par ligne, la quantité facturée ne dépasse pas la quantité acceptée, toutes réceptions de la commande additionnées.
 
@@ -47,7 +47,7 @@ Lorsque les deux limites sont respectées, jusqu'à 2 % inclus sur chaque ligne 
 - une facture du même numéro, sans tenir compte des majuscules, des espaces ni de la ponctuation ;
 - ou une facture de la même commande et du même total TTC.
 
-Un doublon est rejeté.
+Un doublon est rejeté. Une autre facture de la même commande, sous un autre numéro et pour un autre total, n'est pas un doublon.
 
 **3.8 Totaux.** Les totaux se recalculent à partir des lignes : le HT de chaque ligne, la TVA de chaque taux arrondie au centime le plus proche, un demi-centime s'arrondissant au centime supérieur, puis le total TTC. Une facture dont les totaux ne sont pas ceux de ses lignes est rejetée.
 
