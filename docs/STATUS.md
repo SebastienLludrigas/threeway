@@ -9,15 +9,16 @@ Phase 1 of `docs/plan.md`, data generation, is built. The work stops here, as th
 - **The generator.** `datagen/` writes `data/` from a fixed seed: the company and its three clerks, thirty suppliers, the orders, the receipts, the payment history, the purchasing policy in French, 75 invoices as Factur-X PDFs, and the answer key.
 - **A second reading.** A fresh reviewer decided the 75 invoices again from the files in `data/` alone, without the case names. Its 75 decisions and amounts are those of the answer key. What it found is fixed, or listed below.
 - **The euro cap on the price tolerance.** Added on 9 December 2026, before phase 1 is committed, first on each line, then moved the same day to the whole invoice. The policy's §3.2 now has two limits: line by line, a unit price at most 2% over the order's; and over the whole invoice, an overrun of at most €50.00 excluding VAT, added up over the lines billed above their order's price. Three cases of the harder set were replaced to show the new edges. "What the cap changed" below gives the detail.
-- **The reader.** `backend/invoice_reader.py` reads a Factur-X PDF into structured data and text. The tests and the notebooks use it, and the backend will load the database with it.
+- **The reader.** `datagen/invoice_reader.py` reads a Factur-X PDF into structured data and text. The tests and the notebooks use it, and the backend will import it to load the database.
 - **A first notebook.** `notebooks/01_llm_alone.ipynb`, written on 9 December 2026 at the owner's request. It loads `data/`, explores the 75 invoices, sends each one to a single model with no tools, and scores the answers against the key: right decisions and the gap in euros for each set, the misses, and the invoices with hidden text. It was run from start to end with a stand-in for the model. It hasn't called a real model yet: the machine had no `.env`.
+- **The data stands on its own.** Decided on 11 December 2026: the invoice set will be published on its own as a benchmark, so the data never depends on the app. The reader moved from `backend/` to `datagen/`, unchanged, and `datagen/tests/test_independence.py` fails if a module in `datagen/` imports `backend` or `dashboard`. `data/` is the same to the byte.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
 | `npm run generate` | Generates `data/`. Running it twice gives the same files |
-| `npm test` | Runs every test. For now that is pytest on `datagen/`, 438 tests |
+| `npm test` | Runs every test. For now that is pytest on `datagen/`, 440 tests |
 | `uv run jupyter lab` | Starts Jupyter, for the notebooks in `notebooks/` |
 
 Not built yet: `npm run dev`, `uv run -m agent`, `npm run score` and `npm run reset`.
@@ -31,7 +32,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from backend.invoice_reader import read_invoice
+from datagen.invoice_reader import read_invoice
 
 data = Path("..") / "data"
 suppliers = pd.read_json(data / "suppliers.json", dtype=str)
@@ -89,3 +90,4 @@ These were settled by the builder to keep going. Each is one place to change.
 6. **Invoice numbers aren't in date order.** A supplier's numbers are drawn at random, so a later invoice can have a lower number. The policy (§3.9) says that the sequence isn't checked. The other way is to number each supplier's invoices by date.
 7. **A duplicate is easy to spot.** No invoice that is fine shares an order with a paid invoice of another total. Such a case would test the duplicate rule (§3.7) harder.
 8. **Same bytes on this machine.** The PDFs are compressed, so another version of zlib could give other bytes. Nothing pins the Python patch version.
+9. **A data test still opens a file in `backend/`.** `test_penalty_rates_are_above_the_floor_the_french_pack_gives`, in `datagen/tests/test_cases.py`, reads `backend/instructions/france.md`. It is a file read and not an import, so it is left as it is. Published on its own, the data's test suite would fail on that one test.

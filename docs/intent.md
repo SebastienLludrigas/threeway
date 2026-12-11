@@ -88,6 +88,7 @@ Design and UX are a priority from the MVP. The dashboard is in English, responsi
 - The agent reaches invoices, orders, receipts, suppliers and its instructions only through the backend's API.
 - The answer key in `data/evals/` never reaches the agent.
 - The core (reading, matching, anti-fraud, sign-off) doesn't depend on the country; the French rules form a pack of their own, so other countries can come later.
+- The data generator, the answer key and the scoring command import nothing from the backend or the dashboard, so the invoice set and its scoring can be published on their own as a benchmark. The backend may import from them.
 
 ### Later changes, not in the MVP
 

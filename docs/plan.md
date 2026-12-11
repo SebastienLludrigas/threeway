@@ -4,7 +4,7 @@ This plan orders the work that `docs/spec.md` describes. Where it disagrees with
 
 ## Key decisions
 
-Agreed with the owner on 8 December 2026, the euro cap on the price tolerance on 9 December 2026.
+Agreed with the owner on 8 December 2026, the euro cap on the price tolerance on 9 December 2026, the invoice reader's place on 11 December 2026.
 
 - **Six phases, and a stop after the first.** Phase 1 generates the data. Then the work stops: the owner explores the data in notebooks, and what they change comes back into phase 1 before phase 2 starts. Phases 2 to 6 are reviewed at that point.
 - **Phase 1 checks only what the data needs.** It proves that a Factur-X PDF generated twice is the same file (concern 2), checks ReportLab, `pypdf` and `factur-x` (part of concern 4), and checks the legal rules on Légifrance (concern 1). The cost that OpenRouter reports (concern 3) is checked in phase 3, and the dashboard's libraries in phase 5, each just before it is used.
@@ -13,7 +13,7 @@ Agreed with the owner on 8 December 2026, the euro cap on the price tolerance on
 - **The company is the mockup's**: Brévaux Industries SAS, in Lyon, with the reference date 2 December 2026, the mockup's id formats (`INV-0435`, `PO-24093`, `GR-58190`, `SUP-017`) and its suppliers among the thirty. This settles one open question of the intent, and lets the fidelity check show the same data.
 - **Each case states its decision and its rule. One module computes every amount** in `Decimal`. The answer key also carries the case's name and the hold reason, which the spec doesn't ask for. Neither is scored. They let the owner read the data, and later the scores, case by case.
 - **Numbers live in one place.** The generator holds the policy's tolerances and writes the purchasing policy from them. The price tolerance is two of them, side by side: 2% of the unit price on each line, and €50.00 excluding VAT of overrun on the whole invoice. Every invoice states its penalty rate as a number, so no amount depends on a rate published elsewhere.
-- **One invoice reader.** `backend/invoice_reader.py` reads a Factur-X PDF into structured data and text. Phase 1 writes it because the data tests need it, the notebooks can import it, and the backend loads the database with it in phase 2.
+- **One invoice reader.** `datagen/invoice_reader.py` reads a Factur-X PDF into structured data and text. It sits with the data because the invoice set will be published on its own as a benchmark: nothing in `datagen/` imports `backend` or `dashboard`, and a test holds that. Phase 1 writes the reader because the data tests need it, the notebooks can import it, and the backend imports it to load the database in phase 2.
 - **The notebooks get their place in phase 1**: a `notebooks/` folder, with Jupyter and pandas as development dependencies. The notebooks themselves are the owner's, and this plan writes none.
 
 ## Files that change
@@ -39,8 +39,8 @@ Nothing exists yet but the documents and the mockup, so nearly every file is new
 | `datagen/cases/standard.py`, `harder.py`, `adversarial.py` | The 25 cases of each set |
 | `datagen/facturx_xml.py` | An invoice as EN 16931 XML |
 | `datagen/invoice_pdf.py` | The visible page in French, the hidden text, and the XML embedded in the PDF |
-| `datagen/tests/` | `test_amounts.py`, `test_cases.py`, `test_invoice_pdf.py`, `test_generate.py` |
-| `backend/invoice_reader.py` | Reads a Factur-X PDF: structured data from the XML, text from the page |
+| `datagen/invoice_reader.py` | Reads a Factur-X PDF: structured data from the XML, text from the page |
+| `datagen/tests/` | `test_amounts.py`, `test_cases.py`, `test_invoice_pdf.py`, `test_generate.py`, `test_independence.py` |
 | `backend/instructions/france.md` | The French pack: each legal rule with its article and the date it was checked |
 | `data/` | Generated and committed: `company.json`, `suppliers.json`, `purchase_orders.json`, `goods_receipts.json`, `paid_invoices.json`, `purchasing_policy.md`, `queue.json`, `invoices/<id>.pdf`, `evals/answer_key.json` |
 | `docs/STATUS.md` | What is done, and the commands |
@@ -52,7 +52,7 @@ Nothing exists yet but the documents and the mockup, so nearly every file is new
 |---|---|
 | 2. Backend | `backend/main.py` (the app), `db.py` (the tables), `loader.py` (loads `data/`), `schemas.py` (what the API takes and returns), `rules.py` (when sign-off is needed, when a payment is refused), `routes/` (reading, decisions, payments and sign-off, agent runs), `reset.py`, `instructions/core.md`, `backend/tests/`. `package.json` gains `reset` |
 | 3. Agent | `agent/__main__.py` (the command line), `runner.py`, `tools.py`, `backend_client.py`, `agent/tests/`, `.env.example` |
-| 4. Scoring | `evals/__main__.py`, `evals/score.py`, `evals/tests/`. `package.json` gains `score` |
+| 4. Scoring | `evals/__main__.py`, `evals/score.py`, `evals/tests/`, which import nothing from `backend/` or `dashboard/`. `package.json` gains `score` |
 | 5. Dashboard | `dashboard/` as an npm workspace: the three routes, their components, the API types generated from the backend, the styles taken from `docs/design/styles.css`, and a test beside each screen. The screenshot pairs go in `docs/design/`. `package.json` gains `dev` |
 | 6. End to end | `e2e/` with the Playwright tests and their configuration, the default `MODEL_NAME`, `README.md`, `docs/STATUS.md` |
 
@@ -104,7 +104,7 @@ Checked by: the agent tests in Proof, then the steps and the decision of a real 
 
 ### Phase 4: scoring
 
-The scoring command. Checked by: the scoring tests in Proof, then `npm run score` on the invoices of phase 3's real run.
+The scoring command. It imports nothing from `backend/` or `dashboard/`, so it can be published with the invoice set: it reads the decisions through the API and the key from its file. Checked by: the scoring tests in Proof, then `npm run score` on the invoices of phase 3's real run.
 
 ### Phase 5: the dashboard
 
@@ -194,6 +194,7 @@ The whole run:
 - Generating with the clock set to another day gives the same bytes. (G2)
 - Ids follow the queue order, and the three sets are mixed in it. (G3)
 - No file outside `data/evals/` names a set or a case. (G3)
+- No module in `datagen/` imports `backend` or `dashboard`.
 
 ### Unit tests, later phases
 
@@ -221,6 +222,7 @@ Scoring (pytest):
 
 - Fixed decisions against a small key give the expected table, for each set and overall. (S1)
 - A decision is right by its kind alone, the gap is the sum of the absolute differences, and an undecided invoice counts as a hold of €0.00. (S2)
+- No module in `evals/` imports `backend` or `dashboard`.
 
 Dashboard (Vitest):
 

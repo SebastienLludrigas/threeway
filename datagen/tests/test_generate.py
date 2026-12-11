@@ -13,10 +13,10 @@ from pypdf import PdfReader
 from stdnum import iban
 from stdnum.fr import siren, tva
 
-from backend.invoice_reader import read_invoice
 from datagen import french
 from datagen.cases import SETS
 from datagen.generate import queue, write
+from datagen.invoice_reader import read_invoice
 from datagen.policy import OVERRUN_CAP, PRICE_TOLERANCE
 
 NUMBERS = {"quantity", "unit_price", "vat_rate", "accepted", "returned", "total", "amount"}
