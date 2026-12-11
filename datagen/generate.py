@@ -9,47 +9,57 @@ from pathlib import Path
 
 from datagen import amounts
 from datagen.cases import build_all
-from datagen.cases.base import Case, Scenario, answer, some_lines, with_invoice
+from datagen.cases.base import (
+    Case,
+    Numbers,
+    Scenario,
+    answer,
+    payment_day,
+    some_lines,
+    with_invoice,
+)
 from datagen.company import COMPANY, REFERENCE_DATE, SEED
 from datagen.invoice_pdf import invoice_pdf
 from datagen.models import PaidInvoice
 from datagen.policy import policy_text
-from datagen.suppliers import INVOICE_PREFIXES, SUPPLIERS
+from datagen.suppliers import on_record
 
 FIRST_ID = 366
 
 
-def queue() -> list[tuple[str, Case, Scenario]]:
+def queue(seed: object, numbers: Numbers) -> list[tuple[str, Case, Scenario]]:
     """Every invoice in queue order. The sets are shuffled together, then ids are given."""
     entries = [
         (set_name, case, scenario)
-        for set_name, built in build_all().items()
+        for set_name, built in build_all(seed, numbers).items()
         for case, scenario in built
     ]
-    random.Random(f"{SEED}/queue").shuffle(entries)
+    random.Random(f"{seed}/queue").shuffle(entries)
     return [
         (set_name, case, with_invoice(scenario, id=f"INV-{FIRST_ID + rank:04d}"))
         for rank, (set_name, case, scenario) in enumerate(entries)
     ]
 
 
-def history() -> list[PaidInvoice]:
-    """Two older paid invoices for each supplier, on orders older than the queue's."""
-    rng = random.Random(f"{SEED}/history")
-    numbers = iter(rng.sample(range(1, 100), 2 * len(SUPPLIERS)))
-    orders = iter(rng.sample(range(23000, 24000), 2 * len(SUPPLIERS)))
+def history(seed: object, numbers: Numbers) -> list[PaidInvoice]:
+    """Two paid invoices for each supplier, that no invoice of the queue is tied to.
+
+    Their numbers, their orders and their payment days are drawn as the cases draw theirs,
+    so nothing in a row says whether a case wrote it. Call it once the queue has its numbers.
+    """
+    rng = random.Random(f"{seed}/history")
     paid = []
-    for supplier in SUPPLIERS:
+    for supplier in on_record(seed):
         for _ in range(2):
-            issued = REFERENCE_DATE - timedelta(days=rng.randint(60, 150))
+            issued = REFERENCE_DATE - timedelta(days=rng.randint(3, 150))
             paid.append(
                 PaidInvoice(
                     supplier_id=supplier.id,
-                    invoice_number=f"{INVOICE_PREFIXES[supplier.id]}{next(numbers):04d}",
+                    invoice_number=numbers.invoice(supplier),
                     invoice_date=issued,
-                    order_number=f"PO-{next(orders)}",
+                    order_number=numbers.order(),
                     total=amounts.total(some_lines(rng, supplier)),
-                    paid_on=issued + timedelta(days=30),
+                    paid_on=payment_day(rng, issued),
                 )
             )
     return paid
@@ -71,17 +81,18 @@ def _rows(records: list, *sort_keys: str) -> list[dict]:
     return sorted(rows, key=lambda row: [row[key] for key in sort_keys])
 
 
-def write(folder: Path) -> None:
-    """Write every file of `data/` into `folder`."""
-    entries = queue()
+def write(folder: Path, seed: int = SEED) -> None:
+    """Write every file of `data/` into `folder`, as the seed gives them."""
+    numbers = Numbers(seed)
+    entries = queue(seed, numbers)
     scenarios = [scenario for _, _, scenario in entries]
     orders = [order for scenario in scenarios for order in scenario.orders]
     receipts = [receipt for scenario in scenarios for receipt in scenario.receipts]
-    paid = history() + [paid for scenario in scenarios for paid in scenario.paid]
+    paid = history(seed, numbers) + [paid for scenario in scenarios for paid in scenario.paid]
     key = [asdict(answer(set_name, case, scenario)) for set_name, case, scenario in entries]
     texts = {
         "company.json": _json(asdict(COMPANY)),
-        "suppliers.json": _json(_rows(list(SUPPLIERS), "id")),
+        "suppliers.json": _json(_rows(list(on_record(seed)), "id")),
         "purchase_orders.json": _json(_rows(orders, "number")),
         "goods_receipts.json": _json(_rows(receipts, "number")),
         "paid_invoices.json": _json(_rows(paid, "paid_on", "invoice_number")),

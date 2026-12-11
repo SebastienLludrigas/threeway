@@ -1,5 +1,7 @@
 """An invoice as EN 16931 XML, built by `factur-x` from the standard's fields."""
 
+from decimal import Decimal
+
 from facturx import generate_cii_xml
 
 from datagen import amounts, french
@@ -35,6 +37,19 @@ def mentions(invoice: Invoice) -> tuple[tuple[str, str], ...]:
     return tuple(notes)
 
 
+def stated_vat(invoice: Invoice) -> dict[Decimal, tuple[Decimal, Decimal]]:
+    """For each VAT rate, its base and the VAT the invoice states for it."""
+    vat = amounts.vat_by_rate(invoice.lines)
+    first = invoice.lines[0].vat_rate
+    base, tax = vat[first]
+    return {**vat, first: (base, tax + invoice.vat_error)}
+
+
+def stated_total(invoice: Invoice) -> Decimal:
+    """The total with VAT the invoice states: its lines and its stated VAT."""
+    return sum((base + tax for base, tax in stated_vat(invoice).values()), Decimal("0.00"))
+
+
 def _party(party: Party) -> dict[str, str]:
     fields = {
         "name": party.name,
@@ -53,8 +68,8 @@ def _party(party: Party) -> dict[str, str]:
 def invoice_xml(invoice: Invoice, buyer: Company) -> bytes:
     """The invoice's XML, checked against the EN 16931 schema."""
     net = amounts.net(invoice.lines)
-    vat = amounts.vat_by_rate(invoice.lines)
-    total = invoice.stated_total or amounts.total(invoice.lines)
+    vat = stated_vat(invoice)
+    total = stated_total(invoice)
     fields = {
         "BT-1": invoice.number,
         "BT-2": invoice.issue_date,

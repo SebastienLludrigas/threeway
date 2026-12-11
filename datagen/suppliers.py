@@ -7,7 +7,6 @@ from decimal import Decimal
 from stdnum import iban, luhn
 from stdnum.fr import siren
 
-from datagen.company import SEED
 from datagen.models import Seller, Supplier
 
 BANKS = (("30004", "BNPAFRPP"), ("30003", "SOGEFRPP"), ("10278", "CMCIFR2A"), ("30002", "CRLYFRPP"))
@@ -419,17 +418,21 @@ def new_seller(rng: random.Random, name: str, street: str, postcode: str, city: 
     )
 
 
-def _build() -> tuple[tuple[Supplier, ...], dict[str, tuple[Item, ...]], dict[str, str]]:
-    rng = random.Random(f"{SEED}/suppliers")
-    suppliers, items, prefixes = [], {}, {}
-    for rank, (name, street, town, prefix, lines) in enumerate(_CATALOGUE, start=1):
+ITEMS = {
+    f"SUP-{rank:03d}": tuple(Item(d, Decimal(p), Decimal(v)) for d, p, v in lines)
+    for rank, (*_, lines) in enumerate(_CATALOGUE, start=1)
+}
+INVOICE_PREFIXES = {
+    f"SUP-{rank:03d}": prefix for rank, (*_, prefix, _) in enumerate(_CATALOGUE, start=1)
+}
+
+
+def on_record(seed: object) -> tuple[Supplier, ...]:
+    """The thirty suppliers, with the identifiers and bank details the seed gives them."""
+    rng = random.Random(f"{seed}/suppliers")
+    suppliers = []
+    for rank, (name, street, town, _, _) in enumerate(_CATALOGUE, start=1):
         postcode, city = town.split(" ", 1)
         seller = new_seller(rng, name, street, postcode, city)
-        supplier = Supplier(**vars(seller), id=f"SUP-{rank:03d}")
-        suppliers.append(supplier)
-        items[supplier.id] = tuple(Item(d, Decimal(p), Decimal(v)) for d, p, v in lines)
-        prefixes[supplier.id] = prefix
-    return tuple(suppliers), items, prefixes
-
-
-SUPPLIERS, ITEMS, INVOICE_PREFIXES = _build()
+        suppliers.append(Supplier(**vars(seller), id=f"SUP-{rank:03d}"))
+    return tuple(suppliers)

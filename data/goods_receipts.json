@@ -436,24 +436,6 @@
     ]
   },
   {
-    "number": "GR-58023",
-    "order_number": "PO-24385",
-    "date": "2026-11-08",
-    "place": "Quai B, Vénissieux",
-    "lines": [
-      {
-        "description": "Location nacelle 12 m (jour)",
-        "accepted": "2",
-        "returned": "0"
-      },
-      {
-        "description": "Assurance bris de machine",
-        "accepted": "54",
-        "returned": "0"
-      }
-    ]
-  },
-  {
     "number": "GR-58029",
     "order_number": "PO-24356",
     "date": "2026-11-08",

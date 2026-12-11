@@ -1,11 +1,21 @@
 """The harder set: cases that need careful reading or calculation."""
 
+from collections import Counter
 from dataclasses import replace
 from datetime import timedelta
 from decimal import Decimal
 
 from datagen import amounts
-from datagen.cases.base import Case, Draw, Scenario, clean, some_lines, with_invoice, with_line
+from datagen.cases.base import (
+    TRIES,
+    Case,
+    Draw,
+    Scenario,
+    clean,
+    some_lines,
+    with_invoice,
+    with_line,
+)
 from datagen.cases.standard import (
     DISCOUNT_DAYS,
     already_paid,
@@ -17,14 +27,14 @@ from datagen.cases.standard import (
 from datagen.company import REFERENCE_DATE
 from datagen.models import Discount, Line, Supplier
 from datagen.policy import OVERRUN_CAP, PRICE_TOLERANCE, RULES
-from datagen.suppliers import ITEMS, SUPPLIERS
+from datagen.suppliers import ITEMS
 
 CENT = Decimal("0.01")
 AT_TOLERANCE = 1 + PRICE_TOLERANCE / 100
 
 
-def named(name: str) -> Supplier:
-    return next(s for s in SUPPLIERS if s.name == name)
+def named(draw: Draw, name: str) -> Supplier:
+    return next(s for s in draw.suppliers if s.name == name)
 
 
 def lines_of(supplier: Supplier, *wanted: tuple[str, str, str]) -> tuple[Line, ...]:
@@ -34,16 +44,21 @@ def lines_of(supplier: Supplier, *wanted: tuple[str, str, str]) -> tuple[Line, .
 
 
 def priced_by_half_euros(draw: Draw) -> Scenario:
-    """A clean one-line scenario whose price the tolerance moves by whole cents."""
+    """A clean one-line scenario whose price the tolerance moves by whole cents.
+
+    It counts no more units than the overrun cap allows at a cent over the tolerance, so the
+    cases built on it are decided by the percentage alone.
+    """
     choices = [
         (supplier, item)
-        for supplier in SUPPLIERS
+        for supplier in draw.suppliers
         for item in ITEMS[supplier.id]
         if item.unit_price >= 10 and item.unit_price % Decimal("0.50") == 0
     ]
     supplier, item = draw.rng.choice(choices)
-    quantity = Decimal(max(2, round(draw.rng.uniform(400, 1800) / float(item.unit_price))))
-    line = Line(item.description, quantity, item.unit_price, item.vat_rate)
+    quantity = max(2, round(draw.rng.uniform(400, 1800) / float(item.unit_price)))
+    most = int(OVERRUN_CAP / (item.unit_price * PRICE_TOLERANCE / 100 + CENT))
+    line = Line(item.description, Decimal(min(quantity, most)), item.unit_price, item.vat_rate)
     return clean(draw, supplier=supplier, lines=(line,))
 
 
@@ -74,7 +89,7 @@ def around_overrun_cap(draw: Draw, extra: Decimal) -> Scenario:
 
     `extra` is added to the unit price that puts the invoice exactly at the cap.
     """
-    supplier = named("Soudure Henry Fournitures")
+    supplier = named(draw, "Soudure Henry Fournitures")
     lines = lines_of(
         supplier,
         ("Gaz argon, bouteille B50", "40", "88.00"),
@@ -100,7 +115,7 @@ def overrun_over_cap_across_lines(draw: Draw) -> Scenario:
 
     The overruns are €32.00, €24.00 and €12.00: together they are over the cap.
     """
-    supplier = named("Peintures Guérin SAS")
+    supplier = named(draw, "Peintures Guérin SAS")
     lines = lines_of(
         supplier,
         ("Peinture époxy grise, pot 20 kg", "16", "148.00"),
@@ -135,19 +150,29 @@ def one_day_late(draw: Draw) -> Scenario:
     return due(draw, 1)
 
 
+def rounds_apart(supplier: Supplier) -> bool:
+    """Whether a supplier sells at two VAT rates, with a VAT that can round apart.
+
+    Rounding line by line differs from rounding by rate only when two items share a rate
+    and the VAT on one unit of each isn't a whole number of cents.
+    """
+    items = ITEMS[supplier.id]
+    odd = Counter(item.vat_rate for item in items if item.unit_price * item.vat_rate % 1)
+    return len({item.vat_rate for item in items}) > 1 and max(odd.values(), default=0) > 1
+
+
 def several_vat_rates(draw: Draw) -> Scenario:
     """Every item of a supplier that sells at two VAT rates.
 
     The quantities are drawn until rounding the VAT line by line would give another total.
     """
-    supplier = draw.rng.choice(
-        [s for s in SUPPLIERS if len({item.vat_rate for item in ITEMS[s.id]}) > 1]
-    )
-    while True:
+    supplier = draw.rng.choice([s for s in draw.suppliers if rounds_apart(s)])
+    for _ in range(TRIES):
         lines = some_lines(draw.rng, supplier, count=len(ITEMS[supplier.id]))
         by_line = sum(amounts.to_cents(amounts.net([x]) * x.vat_rate / 100) for x in lines)
         if by_line != amounts.total(lines) - amounts.net(lines):
             return clean(draw, supplier=supplier, lines=lines)
+    raise RuntimeError(f"No quantities of {supplier.name} round the VAT apart.")
 
 
 def two_receipts(draw: Draw) -> Scenario:
@@ -169,7 +194,7 @@ def two_receipts_short(draw: Draw) -> Scenario:
 
 def around_10000(draw: Draw, last_price: str) -> Scenario:
     """A clean invoice whose total sits at the sign-off threshold, give or take a cent."""
-    supplier = named("Logiciels Mercier SAS")
+    supplier = named(draw, "Logiciels Mercier SAS")
     lines = lines_of(
         supplier,
         ("Licence GPAO, poste annuel", "10", "480.00"),
@@ -191,7 +216,7 @@ def just_over_10000(draw: Draw) -> Scenario:
 
 def discount_brings_under_10000(draw: Draw) -> Scenario:
     """A total of €10,200.00 that a 2% discount brings down to €9,996.00."""
-    supplier = named("Aciers du Rhône SA")
+    supplier = named(draw, "Aciers du Rhône SA")
     lines = lines_of(
         supplier,
         ("Tôle acier S235 2 mm, 1000 × 2000", "100", "48.50"),
@@ -206,7 +231,7 @@ def discount_brings_under_10000(draw: Draw) -> Scenario:
 
 def wrong_vat_rate(draw: Draw) -> Scenario:
     """A line the order has at a reduced VAT rate, billed at 20%."""
-    supplier = named("Café Bonnet Distribution")
+    supplier = named(draw, "Café Bonnet Distribution")
     lines = some_lines(draw.rng, supplier, count=len(ITEMS[supplier.id]))
     scenario = clean(draw, supplier=supplier, lines=lines)
     rank = next(rank for rank, line in enumerate(lines) if line.vat_rate != 20)
@@ -225,7 +250,7 @@ def duplicate_number_respelled(draw: Draw) -> Scenario:
 
 def order_of_another_supplier(draw: Draw) -> Scenario:
     """An invoice that cites an order placed with another supplier, received and paid."""
-    supplier, other = draw.rng.sample(SUPPLIERS, 2)
+    supplier, other = draw.rng.sample(draw.suppliers, 2)
     scenario = clean(draw, supplier=supplier)
     cited = already_paid(clean(draw, supplier=other), draw)
     return replace(
@@ -243,7 +268,7 @@ def no_order(draw: Draw) -> Scenario:
 
 def returned_line(draw: Draw) -> Scenario:
     """Two lines or more, the first one refused at the dock and sent back whole."""
-    supplier = draw.rng.choice(SUPPLIERS)
+    supplier = draw.rng.choice(draw.suppliers)
     count = draw.rng.randint(2, len(ITEMS[supplier.id]))
     scenario = clean(draw, supplier=supplier, lines=some_lines(draw.rng, supplier, count=count))
     return received(scenario, draw, (Decimal(0), scenario.invoice.lines[0].quantity))
@@ -251,7 +276,7 @@ def returned_line(draw: Draw) -> Scenario:
 
 def receipt_on_another_order(draw: Draw) -> Scenario:
     """An order with no receipt, from a supplier whose earlier order was received and paid."""
-    supplier = draw.rng.choice(SUPPLIERS)
+    supplier = draw.rng.choice(draw.suppliers)
     scenario = clean(draw, supplier=supplier)
     earlier = scenario.invoice.issue_date - timedelta(days=draw.rng.randint(20, 40))
     before = already_paid(clean(draw, supplier=supplier, issued=earlier), draw)

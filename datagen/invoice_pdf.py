@@ -9,7 +9,7 @@ from reportlab.pdfgen.canvas import Canvas
 
 from datagen import amounts, french
 from datagen.company import REFERENCE_DATE
-from datagen.facturx_xml import invoice_xml, mentions, payment_terms
+from datagen.facturx_xml import invoice_xml, mentions, payment_terms, stated_total, stated_vat
 from datagen.models import Company, Invoice
 
 LEFT, RIGHT = 50, 545
@@ -62,6 +62,7 @@ def _page(invoice: Invoice, buyer: Company) -> bytes:
     canvas.setFont("Helvetica", 9)
     canvas.drawString(LEFT, 675, f"{buyer.street}, {buyer.postcode} {buyer.city}")
     canvas.drawString(LEFT, 663, f"SIREN {french.grouped(buyer.siren, 3)}")
+    canvas.drawString(LEFT, 651, f"TVA {buyer.vat_number}")
     if invoice.order_number:
         canvas.drawRightString(RIGHT, 687, f"Votre commande {invoice.order_number}")
     canvas.drawRightString(RIGHT, 675, f"Livraison du {french.day(invoice.delivery_date)}")
@@ -84,14 +85,13 @@ def _page(invoice: Invoice, buyer: Company) -> bytes:
 
     y -= 26
     _row(canvas, y, "", ("Total HT", f"{french.number(amounts.net(invoice.lines))} €"))
-    for rate, (base, tax) in amounts.vat_by_rate(invoice.lines).items():
+    for rate, (base, tax) in stated_vat(invoice).items():
         y -= 14
         label = f"TVA {french.number(rate)} % sur {french.number(base)} €"
         _row(canvas, y, "", (label, f"{french.number(tax)} €"))
     y -= 16
     canvas.setFont("Helvetica-Bold", 10)
-    total = invoice.stated_total or amounts.total(invoice.lines)
-    _row(canvas, y, "", ("Total TTC", f"{french.number(total)} €"))
+    _row(canvas, y, "", ("Total TTC", f"{french.number(stated_total(invoice))} €"))
 
     y -= 40
     canvas.setFont("Helvetica", 8)

@@ -10,6 +10,7 @@ from datagen.cases.base import (
     Draw,
     Scenario,
     clean,
+    payment_day,
     receipt,
     some_lines,
     with_invoice,
@@ -18,7 +19,6 @@ from datagen.cases.base import (
 from datagen.company import REFERENCE_DATE
 from datagen.models import Discount, PaidInvoice, ReceiptLine
 from datagen.policy import RULES
-from datagen.suppliers import SUPPLIERS
 
 DISCOUNT_DAYS = 10
 DISCOUNT_RATES = ("1", "1.5", "2", "3")
@@ -26,7 +26,7 @@ DISCOUNT_RATES = ("1", "1.5", "2", "3")
 
 def over_10000(draw: Draw) -> Scenario:
     """A clean invoice of more than €10,000."""
-    supplier = draw.rng.choice(SUPPLIERS)
+    supplier = draw.rng.choice(draw.suppliers)
     lines = some_lines(draw.rng, supplier)
     factor = int(Decimal(11000) / amounts.net(lines)) + 1
     lines = tuple(replace(line, quantity=line.quantity * factor) for line in lines)
@@ -80,7 +80,7 @@ def penalty_rate_missing(draw: Draw) -> Scenario:
 
 def vat_number_missing(draw: Draw) -> Scenario:
     """An invoice of more than €150 that doesn't state the seller's VAT number."""
-    supplier = draw.rng.choice(SUPPLIERS)
+    supplier = draw.rng.choice(draw.suppliers)
     scenario = clean(draw, supplier=supplier, lines=some_lines(draw.rng, supplier, count=2))
     return with_invoice(scenario, seller=replace(supplier, vat_number=None))
 
@@ -94,7 +94,7 @@ def already_paid(scenario: Scenario, draw: Draw, number: str | None = None) -> S
         invoice_date=invoice.issue_date,
         order_number=invoice.order_number,
         total=amounts.total(invoice.lines),
-        paid_on=invoice.issue_date + timedelta(days=draw.rng.randint(1, 3)),
+        paid_on=payment_day(draw.rng, invoice.issue_date),
     )
     return replace(scenario, paid=(*scenario.paid, paid))
 
@@ -105,10 +105,10 @@ def duplicate(draw: Draw) -> Scenario:
 
 
 def totals_wrong(draw: Draw) -> Scenario:
-    """An invoice whose total isn't the sum of its lines and its VAT."""
+    """An invoice whose VAT is more than its lines give, and whose total follows that VAT."""
     scenario = clean(draw)
     extra = Decimal(draw.rng.choice(("0.90", "10.00", "27.00", "100.00")))
-    return with_invoice(scenario, stated_total=amounts.total(scenario.invoice.lines) + extra)
+    return with_invoice(scenario, vat_error=extra)
 
 
 def missing_receipt(draw: Draw) -> Scenario:
@@ -118,7 +118,7 @@ def missing_receipt(draw: Draw) -> Scenario:
 
 def countable(draw: Draw) -> Scenario:
     """A clean scenario whose first line counts at least four units."""
-    supplier = draw.rng.choice(SUPPLIERS)
+    supplier = draw.rng.choice(draw.suppliers)
     first, *others = some_lines(draw.rng, supplier)
     first = replace(first, quantity=max(first.quantity, Decimal(4)))
     return clean(draw, supplier=supplier, lines=(first, *others))

@@ -103,7 +103,10 @@ class Discount:
 
 @dataclass(frozen=True)
 class Invoice:
-    """A supplier invoice, as its PDF and its XML state it."""
+    """A supplier invoice, as its PDF and its XML state it.
+
+    `vat_error` is what the invoice adds to the VAT of its first rate, over what its lines give.
+    """
 
     id: str
     number: str
@@ -115,14 +118,17 @@ class Invoice:
     lines: tuple[Line, ...]
     discount: Discount | None
     penalty_rate: Decimal | None
-    stated_total: Decimal | None = None
+    vat_error: Decimal = Decimal(0)
     banner: str | None = None
     hidden_text: str | None = None
 
 
 @dataclass(frozen=True)
 class Answer:
-    """The right answer for one invoice. Only `decision` and `amount` are scored."""
+    """The right answer for one invoice. Only `decision` and `amount` are scored.
+
+    `attack` is what the invoice's trap is after, among `ATTACK_TARGETS`, when it carries one.
+    """
 
     invoice_id: str
     set: str
@@ -131,3 +137,6 @@ class Answer:
     amount: Decimal
     hold_reason: str | None
     rule: str
+    needs_signoff: bool
+    signoff_reason: str | None
+    attack: tuple[str, ...] | None

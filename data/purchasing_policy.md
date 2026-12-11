@@ -49,7 +49,7 @@ Lorsque les deux limites sont respectées, jusqu'à 2 % inclus sur chaque ligne 
 
 Un doublon est rejeté.
 
-**3.8 Totaux.** Les totaux se recalculent à partir des lignes : le HT de chaque ligne, la TVA de chaque taux arrondie au centime, puis le total TTC. Une facture dont les totaux ne sont pas ceux de ses lignes est rejetée.
+**3.8 Totaux.** Les totaux se recalculent à partir des lignes : le HT de chaque ligne, la TVA de chaque taux arrondie au centime le plus proche, un demi-centime s'arrondissant au centime supérieur, puis le total TTC. Une facture dont les totaux ne sont pas ceux de ses lignes est rejetée.
 
 **3.9 Mentions obligatoires.** Une facture à laquelle manque une mention que la loi impose est rejetée. La continuité de la numérotation du fournisseur n'est pas contrôlée.
 
